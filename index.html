@@ -480,15 +480,16 @@ const AUTH={u:null,tok:'',exp:0,has:!IN_CLAUDE&&!!(FB.key&&FB.project),
   },
   leave(){clearTimeout(CLOUD.t);CLOUD.ref=null;CLOUD.st='none';CLOUD.base=0;this.u=null;this.tok='';this.put();S=defaults();keep();}
 };
-function openLogin(){
+const SKIP=AKEY+'-pular';
+function openLogin(first){
   const old=$('.sheet');if(old)old.remove();
   const d=document.createElement('div');d.className='sheet';
-  d.innerHTML=`<form id="lform" role="dialog" aria-modal="true" aria-label="Sua conta" class="bk" novalidate><h2>Sua conta</h2><p>Use a mesma conta no celular e no computador. O e-mail serve só para entrar e recuperar a senha.</p>
+  d.innerHTML=`<form id="lform" role="dialog" aria-modal="true" aria-label="Sua conta" class="bk" novalidate><h2>${first?'Entre no Destrava':'Sua conta'}</h2><p>${first?'Primeira vez? Escreva seu e-mail, invente uma senha e toque em Criar conta.':'Use a mesma conta no celular e no computador.'} O e-mail serve só para entrar e recuperar a senha.</p>
   <label for="lmail">E-mail</label><input id="lmail" class="typein" type="email" name="email" autocomplete="username" autocapitalize="off" spellcheck="false">
   <label for="lpass">Senha</label><input id="lpass" class="typein" type="password" name="password" autocomplete="current-password"><label class="lsee"><input type="checkbox" id="lsee"> Mostrar senha</label>
   <p class="bkmsg" id="bkmsg" role="status"></p>
-  <div class="stack"><button class="btn" type="submit">Entrar</button><button class="btn ghost" type="button" data-act="lnew">Criar conta</button><button class="btn ghost" type="button" data-act="lforgot">Esqueci a senha</button><button class="btn ghost" type="button" data-act="stay">Fechar</button></div></form>`;
-  app.appendChild(d);$('#lmail').focus();
+  <div class="stack"><button class="btn" type="submit">Entrar</button><button class="btn ghost" type="button" data-act="lnew">Criar conta</button><button class="btn ghost" type="button" data-act="lforgot">Esqueci a senha</button><button class="btn ghost" type="button" data-act="${first?'lskip':'stay'}">${first?'Continuar sem conta':'Fechar'}</button></div></form>`;
+  app.appendChild(d);if(!first)$('#lmail').focus();
 }
 let lbusy=false;
 async function doLogin(path){
@@ -1405,6 +1406,7 @@ document.addEventListener('click',e=>{
     case'start':{const m=MODS.find(x=>x.id===el.dataset.id);const run=()=>startLesson({title:m.name,modId:m.id,qs:m.gen(),again:run});run();break;}
     case'again':R&&R.again&&R.again();break;
     case'quit':askQuit();break;
+    case'lskip':try{localStorage.setItem(SKIP,'1');}catch(e){}$('.sheet').remove();break;
     case'login':openLogin();break;
     case'lnew':doLogin('signUp');break;
     case'lforgot':doLogin('sendOobCode');break;
@@ -1465,6 +1467,7 @@ document.addEventListener('keydown',e=>{
 {const h=location.hash.slice(1);if(TABS[h])tab=h;}
 render();setHash(true);
 CLOUD.open();
+if(AUTH.has&&!AUTH.u){let no=false;try{no=!!localStorage.getItem(SKIP);}catch(e){}if(!no)openLogin(true);}
 addEventListener('submit',e=>{if(e.target.id==='lform'){e.preventDefault();doLogin('signInWithPassword');}});
 addEventListener('change',e=>{if(e.target.id==='lsee')$('#lpass').type=e.target.checked?'text':'password';});
 addEventListener('online',()=>CLOUD.soon());
