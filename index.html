@@ -234,7 +234,7 @@ h1,h2{font-family:var(--ui)}h1{font-size:26px}h2{font-size:22px}
 .compose .btn{width:auto;padding:0 18px}
 textarea.tin{background:var(--surface);border:1.5px solid var(--line);border-radius:12px}
 .sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:8;display:flex;align-items:flex-end}
-.sheet>div{width:100%;background:var(--surface);border-radius:20px 20px 0 0;padding:22px 16px calc(16px + var(--sb))}
+.sheet>form,.sheet>div{width:100%;background:var(--surface);border-radius:20px 20px 0 0;padding:22px 16px calc(16px + var(--sb))}
 #toast{top:calc(14px + var(--st));border-radius:12px}
 @media (min-width:600px){#app{border-inline:1px solid var(--line)}}
 @media (max-height:640px){.top{padding-bottom:14px}.top p{margin-bottom:10px}.res{padding-top:16px}}
@@ -301,7 +301,7 @@ textarea.tin{background:var(--surface);border:1.5px solid var(--line);border-rad
   .bub,.fixb{max-width:66%}.bub p{font-size:20px}
   .compose .btn{padding:0 32px}
   .chips{grid-template-columns:1fr 1fr}
-  .sheet{align-items:center;justify-content:center}.sheet>div{max-width:440px;border-radius:18px;padding:28px}
+  .sheet{align-items:center;justify-content:center}.sheet>form,.sheet>div{max-width:440px;border-radius:18px;padding:28px}
 }
 
 /* ---- voz e fala ---- */
@@ -363,6 +363,7 @@ textarea.tin{background:var(--surface);border:1.5px solid var(--line);border-rad
 .dnone{padding:16px 10px 16px 0}
 @media (min-width:860px){.dbar{padding:22px var(--pad) 0;grid-column:2;grid-row:2;min-width:0}#app:has(>.dbar){grid-template-rows:auto auto minmax(0,1fr)!important}#app:has(>.dbar)>.scroll{grid-row:3!important;padding-top:8px}.dcats{flex-wrap:wrap}.dlist{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;padding:8px 24px}.dw b{font-size:21px}.dnone{grid-column:1/3}}
 .bk{max-height:92%;overflow:auto}.bk h3{margin:20px 0 4px;font-size:18px}.bk p{margin:0 0 10px}.bk .tin{min-height:0;height:76px;font:400 16px/1.35 var(--ui);overflow-wrap:anywhere;margin:0 0 10px}.bk .bkmsg:empty{display:none}.bk .bkmsg{color:var(--ink);font-weight:600}
+.sheet .bk{width:100%}.bk label{display:block;font-weight:600;margin:0 0 4px}.bk .typein{margin:0 0 12px;font:500 17px var(--ui);color:var(--ink)}.bk .lsee{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500}.lsee input{width:20px;height:20px;accent-color:var(--navy)}
 </style>
 </head>
 <body>
@@ -420,28 +421,95 @@ const CLOUD={st:IN_CLAUDE?'wait':'none',ref:null,base:S.xp,t:0,busy:false,again:
   soon(ms=500){if(!this.ref)return;clearTimeout(this.t);this.t=setTimeout(()=>this.sync(),ms);},
   set(st){if(this.st===st)return;this.st=st;if(view==='home'&&!document.querySelector('.sheet'))render();},
   async sync(){
-    if(!this.ref)return;if(this.busy){this.again=true;return;}
+    const ref0=this.ref;if(!this.ref)return;if(this.busy){this.again=true;return;}
     this.busy=true;clearTimeout(this.t);
     try{
-      const sn=await this.ref.get();if(sn.metadata&&sn.metadata.fromCache)throw{code:'unavailable'};
+      const sn=await ref0.get();if(this.ref!==ref0)throw{code:'left'};if(sn.metadata&&sn.metadata.fromCache)throw{code:'unavailable'};
       const old=sn.exists?sn.data():null,had=JSON.stringify(S);
-      if(old&&old.s){const c=cleanS(cut(old.s)),gain=Math.max(0,S.xp-this.base),mine=S;S=joinS(mine,c);if(c.xp>this.base)S.xp=Math.max(S.xp,c.xp+gain);if(c.xp<=mine.xp)S.wrong=mine.wrong;keep();}
-      const now=cut(S);this.base=S.xp;
-      if(!old||!same(old.s,now))await this.ref.set({s:now});
-      this.fails=0;this.set('ok');if(had!==JSON.stringify(S)&&view==='home'&&!document.querySelector('.sheet'))render();
+      if(old&&old.s){const c=cleanS(cut(old.s)),gain=Math.max(0,S.xp-this.base),mine=S;S=joinS(mine,c);if(c.xp>this.base){S.xp=Math.max(S.xp,c.xp+gain);this.base=c.xp;}if(c.xp<=mine.xp)S.wrong=mine.wrong;keep();}
+      const now=cut(S);
+      if(!old||!same(old.s,now))await ref0.set({s:now});if(this.ref!==ref0)throw{code:'left'};
+      this.base=now.xp;AUTH.mark();this.fails=0;this.set('ok');if(had!==JSON.stringify(S)&&view==='home'&&!document.querySelector('.sheet'))render();
     }catch(e){
       const c=e&&e.code;
-      if(c==='unavailable'||c==='resource_exhausted'){this.fails++;if(this.fails>2)this.set('no');if(this.fails<8)this.soon(Math.min(60000,1500*2**this.fails));}
+      if(c==='left'){this.busy=false;if(this.again){this.again=false;this.soon();}return;}
+      if(c==='unavailable'||c==='resource_exhausted'){this.fails++;if(AUTH.u)this.set('off');else if(this.fails>2)this.set('no');if(this.fails<8)this.soon(Math.min(60000,1500*2**this.fails));}
       else{this.ref=null;this.set('no');}
     }
     this.busy=false;if(this.again){this.again=false;this.soon();}
   },
   async open(){
-    if(!IN_CLAUDE)return;const slow=setTimeout(()=>{if(this.st==='wait')this.set('no');},10000);
+    if(!IN_CLAUDE)return AUTH.open();const slow=setTimeout(()=>{if(this.st==='wait')this.set('no');},10000);
     try{const [db,us]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);const id=db&&us&&await us.id();
       if(id){this.ref=db.doc('data/users/'+id+'/progresso');await this.sync();}else this.set('no');}catch(e){this.set('no');}
     clearTimeout(slow);
   }};
+/* login do site: e-mail e senha, guardado no Firebase do dono do app (vazio = sem login) */
+const FB={key:'',project:''};
+const AKEY=KEY+'-conta';
+const AUTH={u:null,tok:'',exp:0,has:!IN_CLAUDE&&!!(FB.key&&FB.project),
+  put(){try{this.u?localStorage.setItem(AKEY,JSON.stringify(this.u)):localStorage.removeItem(AKEY);}catch(e){}},
+  mark(){if(this.u){this.u.base=CLOUD.base;this.put();}},
+  async call(url,o){
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);let r,j;
+    try{r=await fetch(url,{...o,signal:c.signal,cache:'no-store'});j=await r.json().catch(()=>({}));}catch(e){throw{code:'unavailable'};}finally{clearTimeout(t);}
+    if(r.ok)return j;
+    const m=String(j.error&&(j.error.message||j.error)||'');
+    throw{status:r.status,msg:m,code:r.status===429||r.status>=500||r.status===409||(j.error&&j.error.status==='FAILED_PRECONDITION')?'unavailable':'denied'};
+  },
+  id(path,b){return this.call('https://identitytoolkit.googleapis.com/v1/accounts:'+path+'?key='+FB.key,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});},
+  async token(){
+    if(this.tok&&Date.now()<this.exp)return this.tok;const u=this.u;
+    const j=await this.call('https://securetoken.googleapis.com/v1/token?key='+FB.key,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(u.rt)});
+    if(this.u!==u)throw{code:'left'};
+    this.tok=j.id_token;this.exp=Date.now()+(j.expires_in-120)*1000;u.rt=j.refresh_token;this.put();return this.tok;
+  },
+  doc(){
+    const url='https://firestore.googleapis.com/v1/projects/'+FB.project+'/databases/(default)/documents/users/'+this.u.uid;let cond='';
+    const go=async(q,o={})=>this.call(url+q,{...o,headers:{authorization:'Bearer '+await this.token(),'content-type':'application/json'}});
+    return{
+      get:async()=>{try{const j=await go('');cond='updateTime='+encodeURIComponent(j.updateTime);let v={};try{v=JSON.parse(j.fields.s.stringValue);}catch(e){}return{exists:true,data:()=>({s:v})};}
+        catch(e){if(e.status!==404)throw e;cond='exists=false';return{exists:false};}},
+      set:v=>go('?currentDocument.'+cond,{method:'PATCH',body:JSON.stringify({fields:{s:{stringValue:JSON.stringify(v.s)}}})})};
+  },
+  start(){CLOUD.base=this.u.base;CLOUD.fails=0;CLOUD.ref=this.doc();CLOUD.st='wait';return CLOUD.sync();},
+  open(){if(!this.has)return;try{const u=JSON.parse(localStorage.getItem(AKEY));if(u&&u.uid&&u.rt)this.u=u;}catch(e){}if(this.u){this.u.base=+this.u.base||0;return this.start();}},
+  async enter(path,email,password){
+    const j=await this.id(path,{email,password,returnSecureToken:true});
+    this.u={uid:j.localId,email:j.email||email,rt:j.refreshToken,base:S.xp};this.tok=j.idToken;this.exp=Date.now()+(j.expiresIn-120)*1000;this.put();await this.start();
+  },
+  leave(){clearTimeout(CLOUD.t);CLOUD.ref=null;CLOUD.st='none';CLOUD.base=0;this.u=null;this.tok='';this.put();S=defaults();keep();}
+};
+function openLogin(){
+  const old=$('.sheet');if(old)old.remove();
+  const d=document.createElement('div');d.className='sheet';
+  d.innerHTML=`<form id="lform" role="dialog" aria-modal="true" aria-label="Sua conta" class="bk" novalidate><h2>Sua conta</h2><p>Use a mesma conta no celular e no computador. O e-mail serve só para entrar e recuperar a senha.</p>
+  <label for="lmail">E-mail</label><input id="lmail" class="typein" type="email" name="email" autocomplete="username" autocapitalize="off" spellcheck="false">
+  <label for="lpass">Senha</label><input id="lpass" class="typein" type="password" name="password" autocomplete="current-password"><label class="lsee"><input type="checkbox" id="lsee"> Mostrar senha</label>
+  <p class="bkmsg" id="bkmsg" role="status"></p>
+  <div class="stack"><button class="btn" type="submit">Entrar</button><button class="btn ghost" type="button" data-act="lnew">Criar conta</button><button class="btn ghost" type="button" data-act="lforgot">Esqueci a senha</button><button class="btn ghost" type="button" data-act="stay">Fechar</button></div></form>`;
+  app.appendChild(d);$('#lmail').focus();
+}
+let lbusy=false;
+async function doLogin(path){
+  if(lbusy)return;const say=t=>{const m=$('#bkmsg');if(m)m.textContent=t;},mail=$('#lmail').value.trim(),pw=$('#lpass').value;
+  if(!/^\S+@\S+\.\S+$/.test(mail))return say('Confira o e-mail.');
+  if(path!=='sendOobCode'&&pw.length<6)return say('A senha precisa ter pelo menos 6 letras ou números.');
+  lbusy=true;say('Um momento…');
+  try{
+    if(path==='sendOobCode'){await AUTH.id(path,{requestType:'PASSWORD_RESET',email:mail});say('Se esse e-mail tiver conta, você vai receber uma mensagem para trocar a senha. Olhe também o spam.');}
+    else{await AUTH.enter(path,mail,pw);tab='progresso';go('home');toast(CLOUD.st==='ok'?(path==='signUp'?'Conta criada':'Você entrou')+': '+S.xp+' pontos':'Você entrou, mas ainda não consegui salvar.');}
+  }catch(e){const m=e&&e.msg||'';
+    say(/EMAIL_EXISTS/.test(m)?'Esse e-mail já tem conta. Toque em Entrar.':/INVALID_LOGIN|EMAIL_NOT_FOUND|INVALID_PASSWORD/.test(m)?'E-mail ou senha errados. Se ainda não tem conta, toque em Criar conta.':/TOO_MANY/.test(m)?'Muitas tentativas. Espere alguns minutos.':/WEAK_PASSWORD|PASSWORD_DOES/.test(m)?'Escolha uma senha mais forte.':/INVALID_EMAIL/.test(m)?'Confira o e-mail.':e&&e.code==='unavailable'?'Sem conexão. Confira a internet e tente de novo.':'Não deu certo agora. Tente de novo mais tarde.');}
+  lbusy=false;
+}
+async function doLogout(){
+  if(lbusy)return;lbusy=true;const u=AUTH.u;
+  for(let i=0;i<40&&CLOUD.busy;i++)await new Promise(r=>setTimeout(r,250));
+  await CLOUD.sync();lbusy=false;if(AUTH.u!==u)return;
+  if(CLOUD.st!=='ok'){toast('Sem conexão. Para não perder nada, saia quando a internet voltar.');return;}
+  AUTH.leave();tab='progresso';go('home');toast('Você saiu. Seu progresso está guardado na conta.');
+}
 /* código para guardar ou levar para outro aparelho */
 const sum=t=>{let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h.toString(36).padStart(7,'0');};
 function makeCode(){const o=cut(S);delete o.wrong;const t=btoa(JSON.stringify(o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return'DESTRAVA.'+t+'.'+sum(t);}
@@ -465,7 +533,7 @@ function loadCode(){
   if(!c){$('#bkmsg').textContent='Esse código está incompleto. Copie a mensagem inteira e cole de novo.';return;}
   S=joinS(S,c);save();tab='progresso';go('home');toast('Progresso recuperado: '+S.xp+' pontos');
 }
-const saveNote=()=>({ok:'Seu progresso está salvo na sua conta do Claude.',wait:'Procurando seu progresso salvo…',no:'Atenção: aqui o progresso pode sumir quando você fecha. Guarde o código antes de sair.',none:'Seu progresso fica salvo neste aparelho.'})[CLOUD.st];
+const saveNote=()=>({ok:AUTH.u?'Salvo na conta '+esc(AUTH.u.email)+'.':'Seu progresso está salvo na sua conta do Claude.',wait:'Procurando seu progresso salvo…',no:AUTH.u?'Não consegui salvar na conta. Está salvo só neste aparelho. Entre de novo.':'Atenção: aqui o progresso pode sumir quando você fecha. Guarde o código antes de sair.',off:'Sem conexão com a conta. Está salvo neste aparelho e vai para a conta depois.',none:'Seu progresso fica salvo neste aparelho.'})[CLOUD.st];
 function rollDay(){if(S.day!==today()){S.day=today();S.dayXP=0;}}
 function addXP(n){rollDay();S.xp+=n;S.dayXP+=n;if(S.last!==today()){S.streak=(S.last===yesterday())?S.streak+1:1;S.last=today();}save();}
 const streakNow=()=>(S.last===today()||S.last===yesterday())?S.streak:0;
@@ -944,7 +1012,7 @@ function viewHome(){
   let h='';
   if(tab==='hoje'){
     h=`<header class="top"><h1>Destrava</h1><p>${st?`${st} ${st===1?'dia':'dias seguidos'} de inglês`:'Oi, Lucas. Vamos começar hoje?'}</p>${weekRow()}</header>`+scr(`
-    ${CLOUD.st==='no'?`<ul class="toc plain" style="margin-bottom:12px">${S.xp?li('backup','Guardar meu progresso','Copie o código antes de fechar'):li('backup','Recuperar meu progresso','Já estudou antes? Cole seu código')}</ul>`:CLOUD.st==='wait'&&!S.xp?'<p class="hint" role="status" style="margin:0 4px 10px">Procurando seu progresso salvo…</p>':''}
+    ${AUTH.has&&(!AUTH.u||CLOUD.st==='no')?`<ul class="toc plain" style="margin-bottom:12px">${li('login','Entrar na minha conta','O mesmo progresso no celular e no computador')}</ul>`:CLOUD.st==='no'?`<ul class="toc plain" style="margin-bottom:12px">${S.xp?li('backup','Guardar meu progresso','Copie o código antes de fechar'):li('backup','Recuperar meu progresso','Já estudou antes? Cole seu código')}</ul>`:CLOUD.st==='wait'&&!S.xp?'<p class="hint" role="status" style="margin:0 4px 10px">Procurando seu progresso salvo…</p>':''}
     <div class="box"><div class="goal"><span>Meta de hoje</span><b>${S.dayXP}/${GOAL}</b></div><div class="prog"><i style="width:${Math.min(100,S.dayXP/GOAL*100)}%"></i></div></div>
     ${nx?`<div class="box"><h2>${esc(nx.name)}</h2><p>${S.done[nx.id]?'Refaça para chegar às três estrelas.':'Sua próxima unidade, com explicação antes.'}</p><button class="btn" data-act="mod" data-id="${nx.id}">Estudar</button></div>`:''}
     <ul class="toc plain">${li('ref','Dicionário','Procure em português ou em inglês')}${li('mix','Treino misto','12 questões de tudo o que você estudou')}${li('talks','Conversação','Por escrito, com correção')}${S.wrong.length?li('review','Meus erros','Refaça o que você errou',S.wrong.length):''}</ul>`);
@@ -962,7 +1030,7 @@ function viewHome(){
   }else{
     h=`<header class="bigtitle"><h1>Progresso</h1></header>`+scr(`
     <div class="box"><h2>Nível ${lv.n}: ${lv.name}</h2><p>Faltam ${lv.per-lv.into} pontos para o próximo.</p><div class="prog"><i style="width:${lv.into/lv.per*100}%"></i></div></div>
-    <div class="box"><h2>Guardar progresso</h2><p id="snote">${saveNote()}</p><button class="btn ghost" data-act="backup">${S.xp?'Guardar ou recuperar':'Recuperar com código'}</button></div>
+    <div class="box"><h2>Guardar progresso</h2><p id="snote">${saveNote()}</p><div class="stack">${AUTH.has?(!AUTH.u||CLOUD.st==='no'?'<button class="btn" data-act="login">Entrar ou criar conta</button>':'')+(AUTH.u&&CLOUD.st!=='no'?'<button class="btn ghost" data-act="logout">Sair da conta</button>':''):''}${AUTH.u?'':`<button class="btn ghost" data-act="backup">${S.xp?'Guardar ou recuperar':'Recuperar com código'}</button>`}</div></div>
     <div class="box nums"><div><b>${S.xp}</b><span>pontos</span></div><div><b>${st}</b><span>${st===1?'dia seguido':'dias seguidos'}</span></div><div><b>${MODS.filter(m=>S.done[m.id]).length}/${MODS.length}</b><span>unidades feitas</span></div><div><b>${S.bestSprint}</b><span>recorde no relógio</span></div></div>
     <div class="sec"><h2>Conquistas</h2></div><div class="box" style="padding-block:4px"><div class="badges3">${BADGES.map(b=>`<div class="badge ${S.badges[b.id]?'on':'off'}"><b>${b.n}${S.badges[b.id]?' ✓':''}</b>${b.d}</div>`).join('')}</div></div>
     <div class="sharerow"><claude-share></claude-share></div>`);
@@ -1237,7 +1305,7 @@ function viewResult(){
   ${R.big?`<div class="big">${esc(R.big)}</div>`:''}<div class="xp">+${R.xp} pontos</div>
   <div class="facts">${R.facts.map(f=>`<div class="fact"><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('')}</div>
   ${R.nb&&R.nb.length?`<div class="newb"><b>Novas conquistas</b>${R.nb.map(b=>`<div class="badge on"><b>${b.n}</b>${b.d}</div>`).join('')}</div>`:''}${R.errs&&R.errs.length?`<div class="newb"><b>O que revisar</b>${R.errs.map(e=>`<div class="err"><s>${esc(e.a)}</s>${e.b?`<br><b>${esc(e.b)}</b>${spkAI(e.b)}`:''}<small>${esc(e.c)}</small></div>`).join('')}</div>`:''}`,'res')
-  +dock(`<div class="stack"><button class="btn" data-act="home">Continuar</button>${CLOUD.st==='no'?'<button class="btn ghost" data-act="backup">Guardar meu progresso</button>':''}${R.again?'<button class="btn ghost" data-act="again">Fazer de novo</button>':''}</div>`);
+  +dock(`<div class="stack"><button class="btn" data-act="home">Continuar</button>${CLOUD.st==='no'&&!AUTH.has?'<button class="btn ghost" data-act="backup">Guardar meu progresso</button>':''}${R.again?'<button class="btn ghost" data-act="again">Fazer de novo</button>':''}</div>`);
 }
 
 /* ============ tutor IA ============ */
@@ -1337,6 +1405,10 @@ document.addEventListener('click',e=>{
     case'start':{const m=MODS.find(x=>x.id===el.dataset.id);const run=()=>startLesson({title:m.name,modId:m.id,qs:m.gen(),again:run});run();break;}
     case'again':R&&R.again&&R.again();break;
     case'quit':askQuit();break;
+    case'login':openLogin();break;
+    case'lnew':doLogin('signUp');break;
+    case'lforgot':doLogin('sendOobCode');break;
+    case'logout':doLogout();break;
     case'backup':openBackup();break;
     case'bkcopy':copyCode();break;
     case'bkload':loadCode();break;
@@ -1393,6 +1465,9 @@ document.addEventListener('keydown',e=>{
 {const h=location.hash.slice(1);if(TABS[h])tab=h;}
 render();setHash(true);
 CLOUD.open();
+addEventListener('submit',e=>{if(e.target.id==='lform'){e.preventDefault();doLogin('signInWithPassword');}});
+addEventListener('change',e=>{if(e.target.id==='lsee')$('#lpass').type=e.target.checked?'text':'password';});
+addEventListener('online',()=>CLOUD.soon());
 document.addEventListener('visibilitychange',()=>{if(CLOUD.ref&&!CLOUD.busy)CLOUD.sync();});
 if(!IN_CLAUDE)try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});}catch(e){}
 })();
