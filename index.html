@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Destrava</title>
+<meta name="description" content="Aprenda inglês com lições curtas, conversa por escrito e explicações em português.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Destrava">
+<meta name="theme-color" content="#FBF0CB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* Plan: livro de exercícios impresso. Papel branco, uma tinta azul de caneta, marca-texto na escolha, caneta vermelha na correção.
+   Conteúdo da aula em serifa (Literata); comandos do app em sem serifa (Libre Franklin). Sumário em lista com fios, sem cartões. */
+:root{
+  --bg:#FFFFFF; --soft:#F1F3F5; --ink:#1B1E24; --muted:#5D6470; --line:#CDD2D9;
+  --pen:#1D3FA8; --on-pen:#FFFFFF; --mark:#FFE76A; --good:#1A7440; --bad:#C2261C;
+  --c1:var(--pen); --c2:var(--pen); --c3:var(--pen);
+  --read:'Literata',Georgia,serif; --ui:'Libre Franklin','Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17191E; --soft:#22252C; --ink:#ECEDEF; --muted:#A3A9B5; --line:#3D424D;
+  --pen:#9DB4FF; --on-pen:#14161B; --mark:#5E5310; --good:#74CF97; --bad:#FF8F85; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17191E; --soft:#22252C; --ink:#ECEDEF; --muted:#A3A9B5; --line:#3D424D;
+  --pen:#9DB4FF; --on-pen:#14161B; --mark:#5E5310; --good:#74CF97; --bad:#FF8F85; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--ui)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.2;font-weight:700}
+h1{font:700 30px/1.1 var(--read)}
+h2{font:700 25px/1.2 var(--read)}
+h3{font-size:17px;margin-top:26px}
+p{margin:.5em 0}
+.wrap{max-width:620px;margin:0 auto;padding:22px 20px 60px}
+.btn{display:block;width:100%;padding:14px 18px;border-radius:4px;font-weight:600;text-align:center;background:var(--pen);color:var(--on-pen)}
+.btn[disabled]{background:var(--soft);color:var(--muted);cursor:not-allowed}
+.btn.ghost{background:none;color:var(--pen);box-shadow:inset 0 0 0 1px var(--pen)}
+.stack{display:grid;gap:10px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.back,.linkbtn{color:var(--pen);text-decoration:underline;text-underline-offset:3px}
+.back{padding:6px 0;margin-bottom:10px}
+
+.tally{color:var(--muted);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.tally b{color:var(--ink);font-weight:600}
+.now{margin:22px 0 8px;padding:18px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.now p{color:var(--muted);margin:4px 0 14px}
+.sec{margin:32px 0 6px}
+.sec h2{font-size:21px}
+.toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.toc button{width:100%;display:grid;grid-template-columns:30px 1fr auto;gap:0 6px;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.toc.plain button{grid-template-columns:1fr auto}
+.toc button:hover .nm{color:var(--pen);text-decoration:underline;text-underline-offset:3px}
+.toc button[disabled]{color:var(--muted);cursor:default}
+.toc button[disabled] .nm{color:inherit;text-decoration:none}
+.toc .no{font:400 17px var(--read);color:var(--muted)}
+.toc .nm{font:600 18px/1.3 var(--read)}
+.toc .sb{color:var(--muted);font-size:14px;grid-column:2}
+.toc.plain .sb{grid-column:1}
+.toc .rt{color:var(--muted);font-size:14px;white-space:nowrap}
+.stars{color:var(--pen);letter-spacing:1px}.stars b{color:var(--line);font-weight:400}
+details{margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+.badge{padding:5px 0}.badge b{font-weight:600}.badge.off{color:var(--muted)}
+.foot{color:var(--muted);font-size:14px;margin-top:24px}
+
+.tipbox{margin:0 0 24px}
+.ladder{margin:14px 0}
+.lr{display:grid;grid-template-columns:112px 1fr 42px;gap:0 10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.lr b{font:600 17px var(--read)}
+.lr .t{height:6px;background:var(--soft)}.lr .t i{display:block;height:100%;background:var(--pen)}
+.lr small{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.lr em{grid-column:1/4;font-style:normal;color:var(--muted);font-size:14px}
+.rule{padding:12px 0;border-top:1px solid var(--line)}
+.ex{font:500 19px/1.4 var(--read);margin:6px 0 0}
+.ex u{text-decoration:none;background:var(--mark)}
+.ex small{display:block;font:400 14px var(--ui);color:var(--muted)}
+.tblwrap{overflow-x:auto;margin:8px 0}
+table.vt{width:100%;border-collapse:collapse;font-size:15px}
+table.vt th{text-align:left;font-weight:600;font-size:14px;padding:6px 8px 6px 0;border-bottom:1px solid var(--ink)}
+table.vt td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);font-family:var(--read)}
+table.vt td.p{font-weight:700;color:var(--pen)}
+table.vt td.pt{font-family:var(--ui);color:var(--muted)}
+.spk{display:inline-grid;place-items:center;width:36px;height:36px;color:var(--pen);flex:none;vertical-align:middle}
+
+.lesson{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:620px;margin:0 auto}
+.ltop{display:flex;align-items:center;gap:12px;padding:12px 20px}
+.x{width:36px;height:40px;font-size:28px;line-height:1;color:var(--muted);flex:none;text-align:left}
+.bar,.tbar{flex:1;height:4px;background:var(--line)}
+.bar i,.tbar i{display:block;height:100%;background:var(--pen)}
+.combo{color:var(--muted);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.combo.on{color:var(--pen);font-weight:600}
+.lbody{flex:1;padding:8px 20px 24px}
+.kind{color:var(--muted);font-size:15px}
+.qtext{font:600 24px/1.35 var(--read);margin:6px 0 4px}
+.qsub{color:var(--muted);margin:0 0 14px}
+.passage{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0;margin:0 0 18px;font:400 18px/1.6 var(--read)}
+.passage h3{font:700 19px var(--read);margin:0 0 4px}
+.passage p{margin:0 0 .6em}
+.passage small{display:block;font:400 14px/1.5 var(--ui);color:var(--muted)}
+.hear{display:flex;align-items:center;gap:8px;margin:12px 0;color:var(--pen);font-weight:600;padding:12px 16px;border:1px solid var(--pen);border-radius:4px}
+.opts{margin-top:12px;border-top:1px solid var(--line);counter-reset:o}
+.opt{display:block;width:100%;text-align:left;position:relative;padding:13px 34px 13px 34px;border-bottom:1px solid var(--line);font:400 18px/1.4 var(--read);counter-increment:o}
+.opt::before{content:counter(o,lower-alpha) ")";position:absolute;left:6px;color:var(--muted)}
+.opt small{display:block;font:400 14px var(--ui);color:var(--muted)}
+.opt.sel{background:var(--mark)}
+.opt.ok,.opt.flash-ok{color:var(--good);font-weight:700}
+.opt.no,.opt.flash-no{color:var(--bad);text-decoration:line-through}
+.opt.ok::after,.opt.flash-ok::after{content:"✓";position:absolute;right:8px;top:12px}
+.opt[disabled]{cursor:default}
+.ans{min-height:54px;border-bottom:1px solid var(--ink);padding:4px 0 8px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-end;margin:14px 0 20px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.tok{border:1px solid var(--line);border-radius:3px;padding:8px 12px;font:500 18px var(--read)}
+.tok.gone{visibility:hidden}
+.ans .tok{border-color:transparent;padding:8px 3px;color:var(--pen)}
+.typein{width:100%;font:500 21px var(--read);padding:10px 2px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;color:var(--pen);margin-top:10px}
+.lfoot{position:sticky;bottom:0;padding:14px 20px;background:var(--bg);border-top:1px solid var(--line)}
+.lfoot.ok{border-top:2px solid var(--good)}.lfoot.no{border-top:2px solid var(--bad)}
+.fb{display:grid;gap:4px;margin-bottom:12px}.fb p{margin:0}
+.fb h3{margin:0;font-size:18px}
+.lfoot.ok h3{color:var(--good)}.lfoot.no h3{color:var(--bad)}
+.fb .say{display:flex;align-items:center;gap:4px;font:500 17px var(--read)}
+.ai{white-space:pre-wrap;background:var(--soft);padding:10px 12px}
+.hud{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 16px}
+.score{font:700 28px var(--read);font-variant-numeric:tabular-nums}
+.big{font:700 46px/1.1 var(--read);margin:6px 0;overflow-wrap:anywhere}
+.fcard{width:100%;min-height:230px;border:1px solid var(--ink);border-radius:4px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.fcard .en{font:700 31px/1.2 var(--read);text-wrap:balance}
+.fcard .pt{font-size:20px;color:var(--pen)}.fcard .hint{color:var(--muted);font-size:14px}
+.stars-big{font-size:38px;color:var(--pen);margin:8px 0}.stars-big b{color:var(--line);font-weight:400}
+.res .xp{font:600 22px var(--read);margin:6px 0}
+.facts{margin:18px 0 24px;border-top:1px solid var(--ink)}
+.fact{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.newb{margin:0 0 24px}
+textarea.tin{width:100%;min-height:100px;font:400 18px/1.5 var(--read);padding:12px;border:1px solid var(--muted);border-radius:4px;background:none;color:var(--ink);resize:vertical;margin:8px 0}
+.chips{display:grid;margin:4px 0 16px}
+.chip{text-align:left;color:var(--pen);padding:6px 0;font-family:var(--read)}
+.tout{border-top:1px solid var(--ink);padding-top:14px;margin-top:22px}
+.tout .en{font:600 22px/1.35 var(--read);display:flex;align-items:center;gap:6px}
+.turn{padding:12px 0;border-bottom:1px solid var(--line)}
+.turn b{font-size:14px;font-weight:600;color:var(--muted)}
+.turn p{font:400 18px/1.5 var(--read);margin:2px 0}
+.turn.me p{color:var(--pen)}
+.turn small{display:block;color:var(--muted);font-size:14px}
+.turn.me p.fix,p.fix{color:var(--bad);font:400 15px/1.45 var(--ui)}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);visibility:hidden;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;z-index:9;width:max-content;max-width:90vw}
+#toast.show{visibility:visible}
+
+/* ---- app: tela fixa, só o miolo rola; abas ou ação sempre embaixo, ao alcance do polegar ---- */
+:root{--bg:#F0F2F6;--surface:#FFFFFF;--soft:#E6E9F0;--top:#1D3FA8;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101216;--surface:#1C1F26;--soft:#2A2E38;--top:#1B2A5E}}
+:root[data-theme="dark"]{--bg:#101216;--surface:#1C1F26;--soft:#2A2E38;--top:#1B2A5E}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+input,textarea,.passage,.tout,.bub{user-select:text;-webkit-user-select:text}
+#app{height:100%;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+.scroll{flex:1;overflow-x:hidden;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 16px 28px}
+.scroll.in>*{animation:in .2s ease-out}
+@keyframes in{from{transform:translateX(18px)}to{transform:none}}
+h1,h2{font-family:var(--ui)}h1{font-size:26px}h2{font-size:22px}
+.nav{flex:none;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;min-height:calc(52px + var(--st));padding:var(--st) 4px 0;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav b{text-align:center;font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav button{width:48px;height:48px;display:grid;place-items:center;color:var(--pen)}
+.bigtitle{padding:calc(18px + var(--st)) 16px 4px;flex:none}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:var(--sb)}
+.tabs button{height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--muted)}
+.tabs button[aria-current]{color:var(--pen)}
+.dock{flex:none;background:var(--surface);border-top:1px solid var(--line);padding:12px 16px calc(12px + var(--sb))}
+.btn{border-radius:12px;min-height:52px;font-size:17px}
+.btn:active,.tabs button:active,.nav button:active{opacity:.65}
+
+.top{flex:none;background:var(--top);color:#fff;padding:calc(18px + var(--st)) 20px 20px}
+.top h1{font:700 30px/1 var(--read);letter-spacing:-.01em}
+.top p{margin:6px 0 16px;opacity:.85}
+.week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px}
+.week i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;margin:4px auto 0;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);font-weight:600}
+.week .on i{background:#FFE76A;border-color:#FFE76A;color:#1B1E24}
+.week .td i{border-color:#fff}
+.goal{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px}.goal b{font-variant-numeric:tabular-nums}
+.prog{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.prog i{display:block;height:100%;background:var(--pen)}
+.box{background:var(--surface);border-radius:14px;padding:16px;margin-bottom:12px}
+.box h2{margin-bottom:4px}.box>p{color:var(--muted);margin:0 0 14px}
+.sec{margin:22px 4px 8px}.sec h2{font-size:17px}
+.toc{border:0;background:var(--surface);border-radius:14px;overflow:hidden}
+.toc button{padding:13px 14px;min-height:64px;grid-template-columns:30px 1fr auto;align-items:center}
+.toc li:last-child button{border-bottom:0}
+.toc button:active{background:var(--soft)}
+.toc button:hover .nm{color:inherit;text-decoration:none}
+.toc .nm{font:600 17px/1.3 var(--ui)}.toc .no{font:600 16px var(--ui);grid-row:1/3}
+.toc .rt{grid-row:1/3;grid-column:3}.toc.plain .rt{grid-column:2}
+.toc .rt::after{content:"";display:inline-block;width:8px;height:8px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:10px}
+.badge{padding:12px 0;border-bottom:1px solid var(--line)}.badge:last-child{border:0}
+.badge b{display:block}.badge.on b{color:var(--good)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nums b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.nums span{color:var(--muted);font-size:14px}
+.sharerow{display:flex;justify-content:center;margin:16px 0}
+
+.ltop{flex:none;padding:calc(8px + var(--st)) 16px 8px;background:var(--bg)}
+.x{width:44px;height:44px}
+.bar,.tbar{height:8px;border-radius:4px;overflow:hidden;background:var(--soft)}
+.lfoot{position:static;flex:none;background:var(--surface);padding:14px 16px calc(12px + var(--sb));max-height:62%;overflow-y:auto}
+.qtext{font-size:25px}
+.opts{border:0;display:grid;gap:8px}
+.opt{background:var(--surface);border:1.5px solid transparent;border-radius:12px;min-height:54px;padding:13px 36px 13px 38px}
+.opt::before{left:14px}
+.opt.sel{border-color:var(--ink)}
+.opt.ok,.opt.flash-ok{border-color:var(--good)}.opt.no,.opt.flash-no{border-color:var(--bad)}
+.tok{background:var(--surface);border-radius:10px;min-height:46px;font-size:19px}
+.ans{min-height:62px}.ans .tok{background:none}
+.passage{background:var(--surface);border:0;border-radius:14px;padding:16px}
+.typein{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px;-webkit-appearance:none}
+.hear{width:100%;justify-content:center;border-radius:12px;min-height:60px;background:var(--surface)}
+.fcard{min-height:100%;border:0;border-radius:18px;background:var(--surface)}
+.res{text-align:center;padding-top:10vh}
+.facts,.newb{text-align:left;background:var(--surface);border-radius:14px;padding:4px 16px;border:0}.fact:last-child{border:0}
+.newb{padding-top:14px}
+.spk{width:44px;height:44px}
+.bub{max-width:86%;background:var(--surface);border-radius:16px 16px 16px 4px;padding:10px 14px;margin:0 0 10px;width:fit-content}
+.bub p{font:400 18px/1.45 var(--read);margin:0}.bub small{display:block;color:var(--muted);font-size:14px}
+.bub.me{margin-left:auto;background:var(--pen);color:var(--on-pen);border-radius:16px 16px 4px 16px}
+.fixb{margin:-4px 0 12px auto;max-width:86%;width:fit-content;font-size:15px;color:var(--bad)}
+.compose{display:flex;gap:8px;align-items:flex-end}
+.compose textarea{flex:1;min-height:50px;height:50px;margin:0;resize:none;border-radius:12px;padding:12px;font-size:17px}
+.compose .btn{width:auto;padding:0 18px}
+textarea.tin{background:var(--surface);border:1.5px solid var(--line);border-radius:12px}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:8;display:flex;align-items:flex-end}
+.sheet>div{width:100%;background:var(--surface);border-radius:20px 20px 0 0;padding:22px 16px calc(16px + var(--sb))}
+#toast{top:calc(14px + var(--st));border-radius:12px}
+@media (min-width:600px){#app{border-inline:1px solid var(--line)}}
+@media (max-height:640px){.top{padding-bottom:14px}.top p{margin-bottom:10px}.res{padding-top:16px}}
+@media (prefers-reduced-motion:reduce){.scroll.in>*{animation:none}}
+.scroll.lesson{display:block;margin:0;max-width:none;width:100%}
+
+/* ---- computador: menu lateral, conteúdo largo, questão e texto lado a lado ---- */
+.wide,.tabs.side{display:none}
+@media (min-width:600px){#app{max-width:720px}}
+@media (min-width:860px){
+  #app{max-width:none;border:0;--pad:max(40px,calc((100% - 1040px)/2))}
+  body{font-size:17px}
+  h1{font-size:32px}h2{font-size:25px}
+  .scroll{padding:28px var(--pad) 40px}
+  #app:has(>.tabs){display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  #app>.tabs{grid-column:1;grid-row:1/4;display:flex;flex-direction:column;gap:4px;border:0;border-right:1px solid var(--line);padding:26px 14px}
+  .tabs::before{content:"Destrava";font:700 28px/1 var(--read);color:var(--pen);padding:0 12px 24px}
+  .tabs button{flex-direction:row;justify-content:flex-start;gap:14px;height:50px;padding:0 12px;border-radius:10px;font-size:17px}
+  .tabs button[aria-current]{background:var(--soft)}
+  .tabs button:hover,.toc button:not([disabled]):hover{background:var(--soft)}
+  #app:has(>.tabs)>.top,#app:has(>.tabs)>.nav,#app:has(>.tabs)>.bigtitle{grid-column:2;grid-row:1}
+  #app:has(>.tabs)>.scroll{grid-column:2;grid-row:2}
+  #app:has(>.tabs)>.dock{grid-column:2;grid-row:3}
+  .bigtitle{padding:34px var(--pad) 0}
+  .top{display:grid;grid-template-columns:1fr minmax(380px,460px);align-items:center;padding:30px var(--pad)}
+  .top h1{font-size:0;line-height:0}
+  .top p{font:600 25px/1.3 var(--ui);margin:0;opacity:1;grid-row:1}
+  .top .week{grid-column:2;grid-row:1}.week{font-size:15px}.week i{width:44px;height:44px;font-size:17px}
+  .nav{min-height:64px}.nav b{font-size:19px}
+  .toc .nm{font-size:19px}.toc .sb{font-size:15px}.toc button{padding:17px 20px;min-height:82px}
+  .t-hoje{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:start}
+  .t-hoje>*{margin:0}.t-hoje>.box:first-child{grid-column:1/3}.box{padding:24px}
+  .t-unidades .toc,.t-praticar .toc,.scroll.talks .toc{display:grid;grid-template-columns:1fr 1fr;column-gap:1px}
+  .t-unidades .toc li,.t-praticar .toc li,.scroll.talks .toc li{display:grid}
+  .t-progresso{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:start}
+  .t-progresso>*{margin:0;grid-column:1/3}.t-progresso>.box:nth-child(-n+2){grid-column:auto}
+  .badges3{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px}
+  .tipbox{padding:30px 36px}.tipbox .ex{font-size:22px}
+  table.vt{font-size:18px}table.vt td{padding:9px 14px 9px 0}
+  .dock{padding:16px var(--pad)}
+  .dock>.btn,.dock>.stack{max-width:420px;margin:0 auto}
+  .dock>.row{max-width:680px;margin:0 auto}
+
+  .ltop{padding:22px var(--pad) 10px;gap:20px}.bar,.tbar{height:12px;border-radius:6px}.combo{font-size:17px}
+  .scroll.lesson{padding-top:5vh}
+  .kind{font-size:18px}.qtext{font-size:38px;margin:10px 0 8px}.qsub{font-size:20px;margin-bottom:22px}
+  .opts{grid-template-columns:1fr 1fr;gap:14px}
+  .opt{font-size:22px;min-height:80px;padding:18px 48px 18px 54px}.opt::before{left:22px}
+  .opt.ok::after,.opt.flash-ok::after{right:20px;top:18px}.opt small{font-size:16px}
+  .opt:not([disabled]):not(.sel):hover{border-color:var(--muted)}
+  .tok{font-size:24px;padding:12px 20px}.ans{min-height:84px}.ans .tok{padding:12px 5px}.bank{gap:12px}
+  .typein{font-size:28px;padding:20px}
+  .hear{width:auto;padding:0 28px}
+  .passage{padding:26px 30px;font-size:21px;margin:0}.passage h3{font-size:24px}.passage small{font-size:16px}
+  .scroll.lesson:has(.passage){display:grid;grid-template-columns:1.1fr 1fr;column-gap:40px;align-content:start;padding-top:24px}
+  .lesson .passage{grid-row:1/9}.lesson:has(.passage)>:not(.passage){grid-column:2}
+  .lesson:has(.passage) .opts{grid-template-columns:1fr;gap:10px}.lesson:has(.passage) .qtext{font-size:28px}.lesson:has(.passage) .opt{min-height:62px;font-size:20px;padding-block:14px}
+  .lfoot{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:20px var(--pad);min-height:96px}
+  .lfoot .fb{margin:0;font-size:18px}.lfoot h3{font-size:22px}.lfoot>.btn{width:240px;flex:none;margin-left:auto}
+  .wide{display:block;color:var(--muted);margin:0}
+  .big{font-size:76px}.score{font-size:36px}
+  .fcard{min-height:0;height:min(100%,440px);max-width:760px;margin:2vh auto 0}.fcard .en{font-size:48px}.fcard .pt{font-size:28px}
+  .res>*{max-width:560px;margin-inline:auto}.stars-big{font-size:60px}
+  .bub,.fixb{max-width:66%}.bub p{font-size:20px}
+  .compose .btn{padding:0 32px}
+  .chips{grid-template-columns:1fr 1fr}
+  .sheet{align-items:center;justify-content:center}.sheet>div{max-width:440px;border-radius:18px;padding:28px}
+}
+
+/* ---- voz e fala ---- */
+.nav{grid-template-columns:84px 1fr 84px}.nav .end{width:84px;font-size:15px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:12px;padding:3px;margin-top:14px}
+.seg button{min-height:44px;border-radius:9px;font-weight:600;font-size:15px}.seg [aria-pressed=true]{background:var(--surface);color:var(--pen)}
+.micbtn{display:flex;align-items:center;justify-content:center;gap:10px}
+.micbtn.on{background:var(--bad);color:var(--bg)}
+.live{min-height:30px;margin:0 0 10px;text-align:center;font:500 19px/1.4 var(--read)}
+.under{display:flex;justify-content:space-between;gap:12px}.under button{min-height:44px;font-size:15px}
+.bub .linkbtn{min-height:44px;font-size:14px}
+.hint{color:var(--muted)}
+.hintbox{background:var(--soft);border-radius:12px;padding:10px 14px;margin-bottom:10px}.hintbox p{margin:0;font:500 17px/1.4 var(--read)}.hintbox small{color:var(--muted)}
+.err{border-top:1px solid var(--line);padding:12px 0}.err s{color:var(--bad)}.err b{font:600 18px var(--read);color:var(--good)}.err small{display:block;color:var(--muted)}
+.say2{font:700 30px/1.35 var(--read);text-wrap:balance}.say2 .y{color:var(--good)}.say2 .n{color:var(--bad);text-decoration:underline;text-decoration-style:wavy;text-underline-offset:6px;text-decoration-thickness:2px}
+.big.long{font-size:30px;line-height:1.3}
+.fcard .exs{font:400 18px/1.4 var(--read)}
+@media (min-width:860px){.dock>*{max-width:680px;margin-inline:auto}.say2{font-size:44px}.big.long{font-size:44px}.fcard .exs{font-size:22px}.nav{grid-template-columns:120px 1fr 120px}.nav .end{width:120px}}
+
+.fon{font-size:16px;margin:4px 0}.fon b{font-weight:600;color:var(--pen)}
+.fixb.cmp{color:var(--muted)}
+@media (max-height:640px){.dock .hintbox{max-height:96px;overflow-y:auto;padding:8px 12px}.live:empty{display:none}}
+.bub p,.fixb,.err,.tout,.opt,.say2{overflow-wrap:anywhere}
+
+/* ---- cores: amarelo na marca e nas ações, azul-marinho no texto e nos detalhes ---- */
+:root{--brand:#FFC91F;--navy:#14275C;--pen:#14275C;--top:var(--brand);--mark:#FFE58A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pen:#A9BCFF;--mark:#5A4A0A;--top:var(--brand)}}
+:root[data-theme="dark"]{--pen:#A9BCFF;--mark:#5A4A0A;--top:var(--brand)}
+.btn{background:var(--brand);color:var(--navy);font-weight:700}
+.btn[disabled]{background:var(--soft);color:var(--muted)}
+.btn.ghost{background:none;color:var(--pen)}
+.top{color:var(--navy)}.top p{opacity:1}
+.week i{border-color:rgba(20,39,92,.45)}.week .td i{border-color:var(--navy);border-width:2.5px}
+.week .on i{background:var(--navy);border-color:var(--navy);color:var(--brand)}
+.tabs svg{box-sizing:content-box;padding:3px 14px;border-radius:15px}
+.tabs button[aria-current] svg{background:var(--brand);color:var(--navy)}
+.stars{-webkit-text-stroke:0}
+@media (min-width:860px){.tabs svg{padding:0}.tabs button[aria-current],.tabs button[aria-current]:hover{background:var(--brand);color:var(--navy)}}
+
+/* amarelo suave: claro no topo, um pouco mais firme só no botão principal */
+:root{--brand:#F5D67B;--tint:#FBF0CB;--top:var(--tint);--mark:#FBEBB0;--topink:#14275C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--brand:#DDBE68;--tint:#35301F;--top:#1C1F26;--mark:#453C1C;--topink:#ECEDEF}}
+:root[data-theme="dark"]{--brand:#DDBE68;--tint:#35301F;--top:#1C1F26;--mark:#453C1C;--topink:#ECEDEF}
+.top{color:var(--topink)}
+.week i{border-color:var(--muted)}.week .td i{border-color:var(--topink);border-width:2px}
+.week .on i{background:var(--brand);border-color:var(--brand);color:var(--navy)}
+.week .td.on i{border-color:var(--topink)}
+.tabs button[aria-current] svg{background:var(--tint);color:var(--pen)}
+@media (min-width:860px){.tabs button[aria-current],.tabs button[aria-current]:hover{background:var(--tint);color:var(--pen)}.tabs button[aria-current] svg{background:none}}
+
+/* dicionário */
+.dbar{flex:none;padding:12px 16px 0}.dbar .typein{margin:0;font:500 18px var(--ui);color:var(--ink);background:var(--surface)}
+.dcats{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.dcats::-webkit-scrollbar{display:none}
+.dcats .chip{flex:none;min-height:44px;padding:0 14px;border-radius:12px;font:600 15px var(--ui);background:var(--surface);border:0;color:var(--ink)}
+.dcats .chip[aria-pressed=true]{background:var(--brand);color:var(--navy)}
+.dlist{padding:4px 6px 4px 16px}.dw{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dw:last-child{border:0}.dw>div{min-width:0;overflow-wrap:anywhere}.dw b{display:block;font:600 19px/1.3 var(--read);color:var(--pen)}.dw small{display:block;color:var(--muted);font:400 15px/1.4 var(--read)}.dw i{font-style:normal;color:var(--ink)}
+.dnone{padding:16px 10px 16px 0}
+@media (min-width:860px){.dbar{padding:22px var(--pad) 0;grid-column:2;grid-row:2;min-width:0}#app:has(>.dbar){grid-template-rows:auto auto minmax(0,1fr)!important}#app:has(>.dbar)>.scroll{grid-row:3!important;padding-top:8px}.dcats{flex-wrap:wrap}.dlist{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;padding:8px 24px}.dw b{font-size:21px}.dnone{grid-column:1/3}}
+.bk{max-height:92%;overflow:auto}.bk h3{margin:20px 0 4px;font-size:18px}.bk p{margin:0 0 10px}.bk .tin{min-height:0;height:76px;font:400 16px/1.35 var(--ui);overflow-wrap:anywhere;margin:0 0 10px}.bk .bkmsg:empty{display:none}.bk .bkmsg{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+/* ============ utilidades ============ */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const dayStr=d=>d.toLocaleDateString('sv-SE');
+const today=()=>dayStr(new Date());
+const yesterday=()=>dayStr(new Date(Date.now()-864e5));
+const norm=s=>String(s).toLowerCase().replace(/[’‘'`´]/g,'').replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const ICON_SPK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const spk=t=>`<button class="spk" data-act="spk" data-say="${esc(t)}" aria-label="Ouvir: ${esc(t)}">${ICON_SPK}</button>`;
+
+/* ============ progresso salvo ============ */
+const KEY='ingles-lucas-v1';
+const GOAL=40;
+const defaults=()=>({xp:0,streak:0,last:'',day:'',dayXP:0,done:{},box:{},wrong:[],badges:{},bestSprint:0,lessons:0,cards:0,maxCombo:0,talks:0,said:0,slow:true,help:true});
+// aceita só campos conhecidos e do tipo certo (progresso vindo do aparelho, da conta ou de um código)
+function cleanS(r){
+  const d=defaults();if(!r||typeof r!=='object')return d;
+  for(const k in d){const a=d[k],b=r[k];if(Array.isArray(a)?Array.isArray(b):b!==null&&typeof b===typeof a&&!Array.isArray(b)&&(typeof b!=='number'||(isFinite(b)&&b>=0)))d[k]=b;}
+  for(const k of['done','box','badges']){const o={};for(const x in d[k])if(/^\w{1,20}$/.test(x)&&typeof d[k][x]==='number'&&isFinite(d[k][x]))o[x]=k==='done'?Math.max(0,Math.min(3,Math.round(d[k][x]))):d[k][x];d[k]=o;}
+  for(const k of['last','day'])if(!/^\d{4}-\d\d-\d\d$/.test(d[k]))d[k]='';
+  d.wrong=d.wrong.filter(q=>q&&((q.t==='mc'&&q.q&&Array.isArray(q.opts))||(q.t==='type'&&q.q&&Array.isArray(q.a))||(q.t==='order'&&q.pt&&q.a)));
+  return d;
+}
+// junta dois progressos sem perder nada de nenhum
+function joinS(a,b){
+  const o=JSON.parse(JSON.stringify(b.xp>a.xp?b:a));
+  for(const k of['xp','bestSprint','lessons','cards','maxCombo','talks','said'])o[k]=Math.max(a[k],b[k]);
+  for(const k of['done','badges']){o[k]={...a[k]};for(const x in b[k])o[k][x]=Math.max(o[k][x]||0,b[k][x]);}
+  o.box={...(b.xp>a.xp?a:b).box,...o.box};
+  const [n,v]=a.last>=b.last?[a,b]:[b,a];o.last=n.last;
+  if(n.last===v.last)o.streak=Math.max(a.streak,b.streak);
+  else{const w=n.last?Math.round((Date.parse(n.last)-Date.parse(v.last))/864e5):0;o.streak=v.last&&n.streak>=w?Math.max(n.streak,v.streak+w):n.streak;}
+  o.day=a.day>b.day?a.day:b.day;o.dayXP=a.day===b.day?Math.max(a.dayXP,b.dayXP):(a.day>b.day?a:b).dayXP;
+  o.slow=a.slow;o.help=a.help;
+  return o;
+}
+const same=(a,b)=>a===b||(!!a&&!!b&&typeof a==='object'&&typeof b==='object'&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>same(a[k],b[k])));
+const cut=x=>JSON.parse(JSON.stringify(x));
+let S=(()=>{try{return cleanS(JSON.parse(localStorage.getItem(KEY)));}catch(e){return defaults();}})();
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const save=()=>{keep();CLOUD.soon();};
+/* conta do Claude: sempre lê e junta antes de gravar, um envio por vez */
+const IN_CLAUDE=!!(window.claude&&window.claude.use);
+const CLOUD={st:IN_CLAUDE?'wait':'none',ref:null,base:S.xp,t:0,busy:false,again:false,fails:0,
+  soon(ms=500){if(!this.ref)return;clearTimeout(this.t);this.t=setTimeout(()=>this.sync(),ms);},
+  set(st){if(this.st===st)return;this.st=st;if(view==='home'&&!document.querySelector('.sheet'))render();},
+  async sync(){
+    if(!this.ref)return;if(this.busy){this.again=true;return;}
+    this.busy=true;clearTimeout(this.t);
+    try{
+      const sn=await this.ref.get();if(sn.metadata&&sn.metadata.fromCache)throw{code:'unavailable'};
+      const old=sn.exists?sn.data():null,had=JSON.stringify(S);
+      if(old&&old.s){const c=cleanS(cut(old.s)),gain=Math.max(0,S.xp-this.base),mine=S;S=joinS(mine,c);if(c.xp>this.base)S.xp=Math.max(S.xp,c.xp+gain);if(c.xp<=mine.xp)S.wrong=mine.wrong;keep();}
+      const now=cut(S);this.base=S.xp;
+      if(!old||!same(old.s,now))await this.ref.set({s:now});
+      this.fails=0;this.set('ok');if(had!==JSON.stringify(S)&&view==='home'&&!document.querySelector('.sheet'))render();
+    }catch(e){
+      const c=e&&e.code;
+      if(c==='unavailable'||c==='resource_exhausted'){this.fails++;if(this.fails>2)this.set('no');if(this.fails<8)this.soon(Math.min(60000,1500*2**this.fails));}
+      else{this.ref=null;this.set('no');}
+    }
+    this.busy=false;if(this.again){this.again=false;this.soon();}
+  },
+  async open(){
+    if(!IN_CLAUDE)return;const slow=setTimeout(()=>{if(this.st==='wait')this.set('no');},10000);
+    try{const [db,us]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);const id=db&&us&&await us.id();
+      if(id){this.ref=db.doc('data/users/'+id+'/progresso');await this.sync();}else this.set('no');}catch(e){this.set('no');}
+    clearTimeout(slow);
+  }};
+/* código para guardar ou levar para outro aparelho */
+const sum=t=>{let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h.toString(36).padStart(7,'0');};
+function makeCode(){const o=cut(S);delete o.wrong;const t=btoa(JSON.stringify(o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return'DESTRAVA.'+t+'.'+sum(t);}
+function readCode(x){const m=x.replace(/\s+/g,'').match(/DESTRAVA\.([\w-]+)\.([a-z0-9]{7})/);if(!m||sum(m[1])!==m[2])return null;try{return cleanS(JSON.parse(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))));}catch(e){return null;}}
+function openBackup(){
+  const old=$('.sheet');if(old)old.remove();
+  const d=document.createElement('div');d.className='sheet';
+  d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Guardar progresso" class="bk"><h2>Guardar progresso</h2>
+  ${S.xp?`<p>Copie o código e mande para você mesmo no WhatsApp. Ele muda conforme você estuda, então guarde sempre o último.</p><textarea id="bkout" class="tin" readonly aria-label="Seu código">${makeCode()}</textarea><button class="btn" data-act="bkcopy">Copiar código</button>`:''}
+  <h3>Recuperar</h3><p>Cole aqui o último código que você guardou.</p><textarea id="bkin" class="tin" placeholder="DESTRAVA..." aria-label="Colar código" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><p class="bkmsg" id="bkmsg" role="status"></p>
+  <div class="stack"><button class="btn ${S.xp?'ghost':''}" data-act="bkload">Recuperar progresso</button><button class="btn ghost" data-act="stay">Fechar</button></div></div>`;
+  app.appendChild(d);d.querySelector('button').focus();
+}
+async function copyCode(){
+  const t=$('#bkout');let ok=false;
+  try{await navigator.clipboard.writeText(t.value);ok=true;}catch(e){try{t.focus();t.select();t.setSelectionRange(0,t.value.length);ok=document.execCommand('copy');}catch(e){}}
+  const b=$('[data-act=bkcopy]');if(ok){if(b)b.textContent='Código copiado';}else{t.focus();t.select();$('#bkmsg').textContent='Não consegui copiar sozinho. Segure o dedo no código e toque em Copiar.';}
+}
+function loadCode(){
+  const c=readCode($('#bkin').value);
+  if(!c){$('#bkmsg').textContent='Esse código está incompleto. Copie a mensagem inteira e cole de novo.';return;}
+  S=joinS(S,c);save();tab='progresso';go('home');toast('Progresso recuperado: '+S.xp+' pontos');
+}
+const saveNote=()=>({ok:'Seu progresso está salvo na sua conta do Claude.',wait:'Procurando seu progresso salvo…',no:'Atenção: aqui o progresso pode sumir quando você fecha. Guarde o código antes de sair.',none:'Seu progresso fica salvo neste aparelho.'})[CLOUD.st];
+function rollDay(){if(S.day!==today()){S.day=today();S.dayXP=0;}}
+function addXP(n){rollDay();S.xp+=n;S.dayXP+=n;if(S.last!==today()){S.streak=(S.last===yesterday())?S.streak+1:1;S.last=today();}save();}
+const streakNow=()=>(S.last===today()||S.last===yesterday())?S.streak:0;
+const LEVELS=['Iniciante','Aprendiz','Explorador','Falante','Negociador','Comunicador','Fluente','Mestre'];
+function levelInfo(){const per=120,n=Math.floor(S.xp/per),idx=Math.min(n,LEVELS.length-1);return{n:n+1,name:LEVELS[idx],into:S.xp-n*per,per};}
+
+/* ============ conteúdo ============ */
+// [infinitivo, passado, particípio, português, exemplo com ___]
+const VERBS=[
+['begin','began','begun','começar','The meeting ___ at nine.'],
+['break','broke','broken','quebrar','He ___ his laptop yesterday.'],
+['bring','brought','brought','trazer','She ___ the report to the meeting.'],
+['come','came','come','vir','They ___ to the office late.'],
+['cost','cost','cost','custar','The project ___ a lot last year.'],
+['do','did','done','fazer','I ___ my homework yesterday.'],
+['drive','drove','driven','dirigir','We ___ to the client last week.'],
+['drink','drank','drunk','beber','He ___ coffee this morning.'],
+['eat','ate','eaten','comer','I ___ lunch at noon.'],
+['feel','felt','felt','sentir','I ___ tired after the meeting.'],
+['fly','flew','flown','voar','She ___ to Lisbon last month.'],
+['forget','forgot','forgotten','esquecer','I ___ the deadline.'],
+['get','got','got','receber / conseguir','He ___ an email from the client.'],
+['give','gave','given','dar','She ___ me the files.'],
+['have','had','had','ter','We ___ a meeting on Monday.'],
+['hear','heard','heard','ouvir','I ___ the news yesterday.'],
+['hold','held','held','segurar / realizar','They ___ the meeting online.'],
+['leave','left','left','sair / deixar','He ___ the office at six.'],
+['let','let','let','deixar / permitir','She ___ me use her laptop.'],
+['make','made','made','fazer / criar','I ___ a mistake in the report.'],
+['meet','met','met','encontrar','We ___ the new client.'],
+['pay','paid','paid','pagar','He ___ the invoice on Friday.'],
+['put','put','put','colocar','I ___ the documents on the desk.'],
+['run','ran','run','correr / dirigir (equipe)','She ___ the team for five years.'],
+['say','said','said','dizer','He ___ the deadline is Friday.'],
+['see','saw','seen','ver','I ___ him at the conference.'],
+['take','took','taken','pegar / levar','She ___ a taxi to the airport.']
+];
+const VGROUPS=[VERBS.slice(0,9),VERBS.slice(9,18),VERBS.slice(18,27)];
+
+function verbQ(v,type){
+  const [inf,past,pp,pt,ex]=v;
+  const oth=VERBS.filter(x=>x[0]!==inf);
+  const pastsOf=()=>[...new Set(shuffle(oth).map(x=>x[1]).filter(p=>p!==past))].slice(0,3);
+  const infsOf=()=>shuffle(oth).slice(0,3).map(x=>x[0]);
+  const t=type||['pastmc','type','sent','rev','pp'][Math.floor(Math.random()*5)];
+  const why=`${inf} → ${past} (passado simples) → ${pp} (particípio). Significa “${pt}”.`;
+  if(t==='pp')return{t:'type',q:`Escreva o particípio de “${inf}”`,sub:`${inf}, ${past}, ___ (${pt})`,a:inf==='get'?['got','gotten']:[pp],why,say:`${inf}, ${past}, ${pp}`};
+  if(t==='type')return{t:'type',q:`Escreva o passado de “${inf}”`,sub:`${inf} = ${pt}`,a:[past],why,say:`${inf}, ${past}`};
+  if(t==='sent')return{t:'mc',q:ex,sub:`Complete com o passado de “${inf}” (${pt}).`,opts:[past,...pastsOf()],why:`${ex.replace('___',past)}  (${inf} → ${past})`,say:ex.replace('___',past)};
+  if(t==='rev')return{t:'mc',q:`“${past}” é o passado de qual verbo?`,sub:'',opts:[inf,...infsOf()],why,say:`${inf}, ${past}`};
+  return{t:'mc',q:`Qual é o passado de “${inf}”?`,sub:pt,opts:[past,...pastsOf()],why,say:`${inf}, ${past}`};
+}
+
+const FREQ=[
+{t:'order',pt:'Ela sempre chega no horário.',a:'She always arrives on time.',why:'always vem antes do verbo principal (arrives).'},
+{t:'order',pt:'Nós normalmente temos reunião às segundas.',a:'We usually have a meeting on Mondays.',why:'usually vem antes de have.'},
+{t:'order',pt:'Eu nunca bebo café à noite.',a:'I never drink coffee at night.',why:'never vem antes do verbo drink.'},
+{t:'order',pt:'Eles raramente trabalham nos fins de semana.',a:'They rarely work at weekends.',why:'rarely antes do verbo; at weekends no fim.'},
+{t:'order',pt:'Eu vou à academia duas vezes por semana.',a:'I go to the gym twice a week.',why:'twice a week vem depois, no fim da frase.'},
+{t:'order',pt:'Ele às vezes esquece a senha.',a:'He sometimes forgets the password.',why:'sometimes antes do verbo forgets.'},
+{t:'order',pt:'Nós temos reunião uma vez por mês.',a:'We have a meeting once a month.',alts:['We have one meeting a month.'],why:'once a month vem no fim da frase.'},
+{t:'order',pt:'Eu frequentemente leio e-mails de manhã.',a:'I often read emails in the morning.',why:'often antes do verbo read.'},
+{t:'mc',q:'Qual frase está correta?',sub:'Com o verbo to be, o advérbio vem DEPOIS.',opts:['She is always late.','She always is late.','Always she is late.','She is late always.'],why:'Com “to be” o advérbio vem depois: is always.'},
+{t:'mc',q:'Qual frase está correta?',sub:'',opts:['I usually take the bus.','I take usually the bus.','Usually I the bus take.','I usually the bus take.'],why:'usually fica antes do verbo principal (take).'},
+{t:'mc',q:'O que significa “seldom”?',sub:'',opts:['raramente','sempre','às vezes','nunca'],why:'seldom = raramente (quase nunca).',say:'seldom'},
+{t:'mc',q:'Como se diz “nunca” em inglês?',sub:'',opts:['never','always','often','rarely'],why:'never = nunca (0%).',say:'never'},
+{t:'mc',q:'O que quer dizer “once in a blue moon”?',sub:'',opts:['muito raramente (de vez em nunca)','todo dia','uma vez por mês','sempre'],why:'Expressão: acontece muito, muito raramente.',say:'once in a blue moon'},
+{t:'mc',q:'I go to the gym ___ a week.',sub:'Eu vou à academia 3 vezes por semana.',opts:['three times','three time','always three','usually three'],why:'three times a week = três vezes por semana.',say:'I go to the gym three times a week.'},
+{t:'mc',q:'Qual expressão significa “todo dia”?',sub:'',opts:['every day','once a week','on Saturdays','never'],why:'every day (ou daily) = todo dia.',say:'every day'},
+{t:'mc',q:'Qual significa “nos fins de semana”?',sub:'',opts:['at weekends','every day','once a month','seldom'],why:'at weekends = nos fins de semana.',say:'at weekends'},
+{t:'mc',q:'He ___ drinks coffee after dinner.',sub:'Ele nunca toma café depois do jantar.',opts:['never','daily','twice','once a day'],why:'never (nunca) vem antes do verbo drinks.',say:'He never drinks coffee after dinner.'},
+{t:'mc',q:'Qual é mais frequente?',sub:'',opts:['often','rarely','seldom','never'],why:'often (frequentemente) é bem mais frequente que rarely.'},
+{t:'mc',q:'Como se diz “Eu raramente chego atrasado”?',sub:'',opts:['I rarely arrive late.','I arrive rarely late.','Rarely I late arrive.','I am rarely arrive late.'],why:'rarely vem antes do verbo arrive.',say:'I rarely arrive late.'}
+];
+
+const TOBE=[
+{t:'mc',q:'I ___ at the office yesterday.',sub:'Eu estava no escritório ontem.',opts:['was','were','am','did'],why:'I → was.',say:'I was at the office yesterday.'},
+{t:'mc',q:'She ___ very tired last night.',sub:'Ela estava muito cansada ontem à noite.',opts:['was','were','is','are'],why:'she → was.',say:'She was very tired last night.'},
+{t:'mc',q:'We ___ in a meeting at 3 pm.',sub:'Nós estávamos em uma reunião às 15h.',opts:['were','was','are','did'],why:'we → were.',say:'We were in a meeting at 3 pm.'},
+{t:'mc',q:'They ___ late for the flight.',sub:'Eles estavam atrasados para o voo.',opts:['were','was','is','be'],why:'they → were.',say:'They were late for the flight.'},
+{t:'mc',q:'You ___ right about the deadline.',sub:'Você estava certo sobre o prazo.',opts:['were','was','are','am'],why:'you → were (sempre).',say:'You were right about the deadline.'},
+{t:'mc',q:'It ___ a great presentation.',sub:'Foi uma ótima apresentação.',opts:['was','were','is','are'],why:'it → was.',say:'It was a great presentation.'},
+{t:'mc',q:'He ___ not at home.',sub:'Ele não estava em casa.',opts:['was','were','is','did'],why:'he → was. Negativa: was not (wasn’t).',say:'He was not at home.'},
+{t:'mc',q:'___ you at the party on Saturday?',sub:'Você estava na festa no sábado?',opts:['Were','Was','Are','Did'],why:'Pergunta: o verbo vai para o começo. Were you…?',say:'Were you at the party on Saturday?'},
+{t:'mc',q:'___ she in the meeting?',sub:'Ela estava na reunião?',opts:['Was','Were','Is','Did'],why:'she → Was she…?',say:'Was she in the meeting?'},
+{t:'mc',q:'The clients ___ happy with the results.',sub:'Os clientes estavam felizes com os resultados.',opts:['were','was','is','be'],why:'clients (eles) → were.',say:'The clients were happy with the results.'},
+{t:'mc',q:'Where ___ you last night?',sub:'Onde você estava ontem à noite?',opts:['were','was','are','did'],why:'you → were.',say:'Where were you last night?'},
+{t:'mc',q:'Qual é a forma negativa de “He was late”?',sub:'',opts:['He wasn’t late.','He weren’t late.','He didn’t was late.','He not was late.'],why:'was + not = wasn’t.',say:'He wasn’t late.'},
+{t:'mc',q:'Qual é a pergunta correta?',sub:'Foi um bom dia?',opts:['Was it a good day?','It was a good day?','Did it was a good day?','Were it a good day?'],why:'Pergunta com to be: inverta, Was it…?',say:'Was it a good day?'},
+{t:'mc',q:'They ___ not ready for the test.',sub:'Eles não estavam prontos para o teste.',opts:['were','was','are','did'],why:'they → were not (weren’t).',say:'They were not ready for the test.'},
+{t:'order',pt:'Eu estava em casa ontem.',a:'I was at home yesterday.',why:'I → was.'},
+{t:'order',pt:'Nós estávamos na reunião.',a:'We were in the meeting.',why:'we → were.'},
+{t:'order',pt:'Você estava cansado?',a:'Were you tired?',why:'Pergunta: Were no começo.'},
+{t:'order',pt:'Ela não estava no escritório.',a:'She was not at the office.',alts:['She wasn\'t at the office.','She wasn’t at the office.'],why:'was not (wasn’t).'},
+{t:'order',pt:'Eles estavam felizes?',a:'Were they happy?',why:'they → were; pergunta começa com Were.'},
+{t:'order',pt:'Onde você estava ontem?',a:'Where were you yesterday?',why:'Where + were + you.'}
+];
+
+const WILL=[
+{t:'mc',q:'I ___ send the report tomorrow.',sub:'Eu enviarei o relatório amanhã.',opts:['will','did','was','am'],why:'will + verbo = futuro.',say:'I will send the report tomorrow.'},
+{t:'mc',q:'She ___ call you later.',sub:'Ela vai ligar para você mais tarde.',opts:['will','was','did','is'],why:'will é igual para todas as pessoas.',say:'She will call you later.'},
+{t:'mc',q:'___ we start the meeting?',sub:'Vamos começar a reunião? (sugestão)',opts:['Shall','Did','Was','Does'],why:'Shall we…? é para sugerir algo. Usa-se com I e we.',say:'Shall we start the meeting?'},
+{t:'mc',q:'“Shall I open the window?” significa…',sub:'',opts:['Quer que eu abra a janela?','Eu abri a janela.','Eu nunca abro a janela.','A janela estava aberta.'],why:'Shall I…? oferece ajuda.',say:'Shall I open the window?'},
+{t:'mc',q:'They will ___ the project next week.',sub:'Eles vão terminar o projeto semana que vem.',opts:['finish','finished','finishing','to finish'],why:'Depois de will, o verbo fica no infinitivo, sem “to”.',say:'They will finish the project next week.'},
+{t:'mc',q:'He will not ___ late.',sub:'Ele não vai se atrasar.',opts:['be','is','was','been'],why:'will not + be.',say:'He will not be late.'},
+{t:'mc',q:'Qual é a forma curta de “will not”?',sub:'',opts:['won’t','willn’t','don’t','wasn’t'],why:'will not = won’t.',say:'won’t'},
+{t:'mc',q:'Qual frase está correta?',sub:'',opts:['She will come.','She will to come.','She wills come.','She will comes.'],why:'will + verbo simples: will come.',say:'She will come.'},
+{t:'mc',q:'Qual é uma pergunta sobre o futuro?',sub:'',opts:['Will you join the call?','Did you join the call?','Were you join the call?','You joined the call?'],why:'Will + pessoa + verbo.',say:'Will you join the call?'},
+{t:'mc',q:'“Shall I help you?” é…',sub:'',opts:['uma oferta de ajuda','uma ordem','uma ação do passado','uma negação'],why:'Shall I help you? = Quer que eu te ajude?',say:'Shall I help you?'},
+{t:'mc',q:'We ___ see you next week.',sub:'Nós veremos você semana que vem.',opts:['will','did','were','are'],why:'next week (semana que vem) → futuro → will.',say:'We will see you next week.'},
+{t:'mc',q:'Como se diz “Eu vou ligar para o cliente amanhã”?',sub:'',opts:['I will call the client tomorrow.','I called the client tomorrow.','I will called the client tomorrow.','I was call the client tomorrow.'],why:'tomorrow → will call.',say:'I will call the client tomorrow.'},
+{t:'order',pt:'Eu enviarei o relatório amanhã.',a:'I will send the report tomorrow.',why:'will + send.'},
+{t:'order',pt:'Nós vamos terminar na sexta.',a:'We will finish on Friday.',why:'will + finish.'},
+{t:'order',pt:'Vamos começar a reunião?',a:'Shall we start the meeting?',why:'Shall we…? para sugerir.'},
+{t:'order',pt:'Ela não vai chegar atrasada.',a:'She will not be late.',alts:['She won\'t be late.','She won’t be late.'],why:'will not (won’t) + be.'},
+{t:'order',pt:'Você vai participar da reunião?',a:'Will you attend the meeting?',why:'Will + you + verbo.'},
+{t:'order',pt:'Eu ligarei para você mais tarde.',a:'I will call you later.',why:'will + call.'},
+{t:'order',pt:'Eles vão comprar o software.',a:'They will buy the software.',why:'will + buy.'}
+];
+
+// a resposta certa é sempre a primeira opção (é embaralhada na tela). Formato: "inglês | português"
+const BIZ=[
+{t:'mc',q:'Did you make the report yesterday?',sub:'Você fez o relatório ontem?',opts:['Yes, I made it at five. | Sim, fiz às cinco.','Yes, I make it at five. | Sim, eu faço às cinco.','Yes, I will made it at five.','Yes, I making it at five.'],why:'Pergunta no passado, resposta no passado: make → made.',say:'Yes, I made it at five.'},
+{t:'mc',q:'When will you finish the project?',sub:'Quando você vai terminar o projeto?',opts:['I will finish it on Friday. | Vou terminar na sexta.','I finished it yesterday. | Terminei ontem.','I will finished it on Friday.','I finishing it Friday.'],why:'“When will…” fala do futuro, então a resposta usa will.',say:'I will finish it on Friday.'},
+{t:'mc',q:'Shall we start the meeting?',sub:'Vamos começar a reunião?',opts:['Yes, let’s start. | Sim, vamos começar.','Yes, I started yesterday. | Sim, comecei ontem.','No, I will to start.','Yes, we was start.'],why:'Shall we…? é uma sugestão. “Let’s start” aceita a ideia.',say:'Yes, let’s start.'},
+{t:'mc',q:'How often do you have meetings?',sub:'Com que frequência vocês fazem reuniões?',opts:['We usually have a meeting twice a week. | Normalmente temos reunião duas vezes por semana.','We have usually a meeting twice a week.','We were a meeting twice a week.','We will had a meeting twice a week.'],why:'usually vem antes do verbo have; twice a week vem no fim.',say:'We usually have a meeting twice a week.'},
+{t:'mc',q:'Were you at the office yesterday?',sub:'Você estava no escritório ontem?',opts:['No, I was at home. | Não, eu estava em casa.','No, I were at home.','No, I am at home yesterday.','No, I will at home.'],why:'I → was (nunca “I were”).',say:'No, I was at home.'},
+{t:'mc',q:'What did you do last weekend?',sub:'O que você fez no fim de semana passado?',opts:['I met some friends and ate pizza. | Encontrei uns amigos e comi pizza.','I meet some friends and eat pizza.','I meeted some friends and eated pizza.','I will meet friends and eat pizza.'],why:'meet → met e eat → ate: irregulares, não terminam em -ed.',say:'I met some friends and ate pizza.'},
+{t:'mc',q:'Can you bring the documents to the meeting?',sub:'Você pode trazer os documentos para a reunião?',opts:['Sure, I will bring them. | Claro, eu levo.','Sure, I brought them tomorrow.','Sure, I will brings them.','Sure, I bring them yesterday.'],why:'Pedido sobre o futuro: will + bring.',say:'Sure, I will bring them.'},
+{t:'mc',q:'Why were you late this morning?',sub:'Por que você se atrasou hoje de manhã?',opts:['I forgot my phone, so I left late. | Esqueci o celular e saí tarde.','I forget my phone, so I leave late.','I forgotted my phone, so I leaved late.','I will forget my phone.'],why:'forget → forgot e leave → left (passado irregular).',say:'I forgot my phone, so I left late.'},
+{t:'mc',q:'Shall I send you the schedule?',sub:'Quer que eu envie a agenda para você?',opts:['Yes, please. I will read it tonight. | Sim, por favor. Vou ler hoje à noite.','Yes, please. I read it yesterday.','Yes, please. I will to read it.','Yes, I send you the schedule.'],why:'Aceite a oferta e fale do futuro com will.',say:'Yes, please. I will read it tonight.'},
+{t:'mc',q:'Who held the meeting last week?',sub:'Quem conduziu a reunião semana passada?',opts:['Our manager held it. | Nosso gerente conduziu.','Our manager hold it.','Our manager will hold it.','Our manager holded it.'],why:'last week = passado; hold → held.',say:'Our manager held it.'}
+];
+
+// [inglês, português, tipo: w=palavra p=frase]
+const VOCAB=[
+['meeting','reunião','w'],['deadline','prazo','w'],['schedule','agenda / cronograma','w'],['report','relatório','w'],
+['client','cliente','w'],['budget','orçamento','w'],['invoice','fatura / nota de cobrança','w'],['agenda','pauta da reunião','w'],
+['attend','participar / comparecer','w'],['postpone','adiar','w'],['cancel','cancelar','w'],['review','revisar','w'],
+['follow up','acompanhar / dar retorno','w'],['feedback','retorno / opinião','w'],['goal','meta / objetivo','w'],['team','equipe','w'],
+['manager','gerente','w'],['volunteer','voluntário / ser voluntário','w'],['community','comunidade','w'],['impact','impacto','w'],
+['donation','doação','w'],['support','apoiar / apoio','w'],['improve','melhorar','w'],['achieve','alcançar / conquistar','w'],
+['challenge','desafio','w'],['opportunity','oportunidade','w'],
+['Let’s get started.','Vamos começar.','p'],['Could you repeat that, please?','Você pode repetir, por favor?','p'],
+['I’ll get back to you.','Eu retorno para você.','p'],['Let’s wrap up.','Vamos finalizar.','p'],
+['I’m running late.','Estou me atrasando.','p'],['Sorry, I didn’t catch that.','Desculpe, não entendi.','p'],
+['What do you think?','O que você acha?','p'],['I agree with you.','Concordo com você.','p'],
+['Let’s schedule a call.','Vamos agendar uma ligação.','p'],['Could you send me the details?','Pode me enviar os detalhes?','p'],
+['See you next week.','Até a semana que vem.','p'],['I volunteer every month.','Eu faço trabalho voluntário todo mês.','p']
+];
+function vocabQ(i){
+  const it=VOCAB[i];
+  const PAIR={client:'customer',customer:'client',schedule:'agenda',agenda:'schedule',late:'delay',delay:'late'};
+  let two='';const oth=shuffle(VOCAB.map((x,k)=>k).filter(k=>k!==i&&VOCAB[k][2]===it[2]&&VOCAB[k][0]!==PAIR[it[0]])).filter(k=>{const w=VOCAB[k][0];if(!PAIR[w])return true;if(two===PAIR[w])return false;two=w;return true;}).slice(0,3).map(k=>VOCAB[k]);
+  if(Math.random()<.5)return{t:'mc',q:`O que significa “${it[0]}”?`,sub:'',opts:[it[1],...oth.map(o=>o[1])],why:`${it[0]} = ${it[1]}`,say:it[0]};
+  return{t:'mc',q:`Como se diz “${it[1]}” em inglês?`,sub:'',opts:[it[0],...oth.map(o=>o[0])],why:`${it[1]} = ${it[0]}`,say:it[0]};
+}
+
+VOCAB.push(
+['office','escritório','w'],['colleague','colega de trabalho','w'],['boss','chefe','w'],['company','empresa','w'],
+['customer','cliente (consumidor)','w'],['sales','vendas','w'],['price','preço','w'],['contract','contrato','w'],
+['agreement','acordo','w'],['delay','atraso','w'],['task','tarefa','w'],['issue','problema / questão','w'],
+['solution','solução','w'],['result','resultado','w'],['growth','crescimento','w'],['profit','lucro','w'],
+['hire','contratar','w'],['sign','assinar','w'],['share','compartilhar','w'],['explain','explicar','w'],
+['available','disponível','w'],['busy','ocupado','w'],['early','cedo','w'],['late','atrasado / tarde','w'],
+['Nice to meet you.','Prazer em conhecer você.','p'],['How was your weekend?','Como foi seu fim de semana?','p'],
+['Can you hear me?','Você consegue me ouvir?','p'],['I have a question.','Eu tenho uma pergunta.','p'],
+['Let me check.','Deixe-me verificar.','p'],['Could you speak more slowly?','Você pode falar mais devagar?','p'],
+['That sounds good.','Parece bom.','p'],['Thank you for your time.','Obrigado pelo seu tempo.','p']
+);
+
+const T=(q,sub,a,why)=>({t:'type',q,sub,a:[].concat(a),why,say:[].concat(a)[0]});
+const NEG='Reescreva na forma negativa.',ASK='Transforme em pergunta.',PAST='Reescreva no passado.',FUT='Reescreva no futuro, com will.';
+const TRANSF=[
+T('She was late.',NEG,['She wasn\'t late.','She was not late.'],'Com was, basta colocar not depois.'),
+T('They were at the office.',NEG,['They weren\'t at the office.','They were not at the office.'],'were + not = weren’t.'),
+T('He was in the meeting.',ASK,['Was he in the meeting?'],'Com to be, o verbo vai para o começo.'),
+T('You were busy.',ASK,['Were you busy?'],'Com to be, o verbo vai para o começo.'),
+T('I saw the report.',NEG,['I didn\'t see the report.','I did not see the report.'],'didn’t já marca o passado, então saw volta a ser see.'),
+T('She brought the contract.',NEG,['She didn\'t bring the contract.','She did not bring the contract.'],'didn’t + bring (infinitivo).'),
+T('We paid the invoice.',NEG,['We didn\'t pay the invoice.','We did not pay the invoice.'],'didn’t + pay (infinitivo).'),
+T('They came to the meeting.',ASK,['Did they come to the meeting?'],'Did no começo, e came volta a ser come.'),
+T('You met the client.',ASK,['Did you meet the client?'],'Did no começo, e met volta a ser meet.'),
+T('He left early.',ASK,['Did he leave early?'],'Did no começo, e left volta a ser leave.'),
+T('I take the bus.',PAST,['I took the bus.'],'take → took.'),
+T('We have a meeting.',PAST,['We had a meeting.'],'have → had.'),
+T('She makes a decision.',PAST,['She made a decision.'],'make → made. No passado não existe o -s.'),
+T('I send the report.',FUT,['I will send the report.','I\'ll send the report.'],'will + send.'),
+T('She calls the client.',FUT,['She will call the client.','She\'ll call the client.'],'Depois de will o verbo perde o -s.'),
+T('We will finish today.',NEG,['We won\'t finish today.','We will not finish today.'],'will + not = won’t.'),
+T('They will sign the contract.',ASK,['Will they sign the contract?'],'Will vai para o começo.'),
+T('You will come tomorrow.',ASK,['Will you come tomorrow?'],'Will vai para o começo.')
+];
+const tipTransf=()=>`<h2>Afirmar, negar e perguntar</h2><p>Aqui você pega uma frase e muda a forma dela. São três receitas.</p>
+<div class="rule"><b>Passado com was e were</b><p class="ex">She was late.<br>She <u>wasn’t</u> late.<br><u>Was she</u> late?</p></div>
+<div class="rule"><b>Passado com os outros verbos</b><p>Use <b>didn’t</b> para negar e <b>did</b> para perguntar. O verbo volta ao infinitivo.</p><p class="ex">He came.<br>He <u>didn’t come</u>.<br><u>Did</u> he <u>come</u>?<small>Errado: He didn’t came.</small></p></div>
+<div class="rule"><b>Futuro com will</b><p class="ex">They will sign.<br>They <u>won’t</u> sign.<br><u>Will they</u> sign?</p></div>`;
+
+// escuta: a frase ouvida é a primeira opção
+const HEAR=[
+['She was at the office.','She is at the office.','They were at the office.','She was in the office late.'],
+['We met the client on Monday.','We meet the client on Monday.','We met the client on Sunday.','We will meet the client on Monday.'],
+['I will call you later.','I called you later.','I will call her later.','I won’t call you later.'],
+['He usually leaves at six.','He usually leaves at seven.','He never leaves at six.','He usually lives at six.'],
+['Did you get my email?','Do you get my email?','Did you get an email?','Did he get my email?'],
+['They paid the invoice.','They pay the invoice.','They made the invoice.','They paid the invoices.'],
+['Shall we start?','Shall we stop?','Should he start?','Shall I start?'],
+['She didn’t come yesterday.','She did come yesterday.','She doesn’t come on Tuesdays.','She didn’t call yesterday.'],
+['We have a meeting twice a week.','We have a meeting once a week.','We had a meeting twice a week.','We have a meeting twice a month.'],
+['I forgot the password.','I forget the password.','I found the password.','He forgot the password.'],
+['The deadline is Thursday.','The deadline is Tuesday.','The deadline was Thursday.','The deadline is today.'],
+['They won’t be late.','They want to be late.','They will be late.','They weren’t late.']
+].map(o=>({t:'mc',q:'Qual frase você ouviu?',sub:'Pode ouvir quantas vezes quiser.',audio:o[0],opts:o,why:'',say:o[0]}));
+const tipHear=()=>`<h2>Escuta</h2><p>Toque no botão, ouça a frase em inglês e marque a que você escutou. As opções são parecidas de propósito: muda o tempo do verbo, o dia ou a pessoa.</p>
+<div class="rule"><p>O som vem da voz do seu aparelho, então deixe o volume ligado.</p></div>`;
+
+const TEXTS=[
+{title:'A busy Monday',body:['Yesterday was a busy day for Anna. She usually starts work at nine, but yesterday she began at seven. She had a meeting with a new client, and she forgot her laptop at home.','Her colleague Mark brought his laptop and gave it to her. The meeting was a success. The client will sign the contract next week.'],
+ gl:'busy = ocupado · colleague = colega · success = sucesso · sign = assinar',
+ qs:[['What time did Anna begin work yesterday?','A que horas a Anna começou ontem?',['At seven.','At nine.','At noon.','At six.'],'“yesterday she began at seven”. Nove é o horário de sempre (usually).'],
+ ['What did she forget?','O que ela esqueceu?',['Her laptop.','Her phone.','The contract.','The meeting.'],'“she forgot her laptop at home”.'],
+ ['Who helped Anna?','Quem ajudou a Anna?',['Mark, her colleague.','The new client.','Her boss.','Nobody.'],'“Mark brought his laptop and gave it to her”.'],
+ ['When will the client sign the contract?','Quando o cliente vai assinar?',['Next week.','Yesterday.','Today.','Next month.'],'“will sign the contract next week”.']]},
+{title:'The volunteers',body:['Paul is a manager. Once a month, he volunteers at a community kitchen. Last Saturday, he and his team made lunch for eighty people. They were tired, but they felt happy.','“People often say they don’t have time,” Paul said. “I give four hours a month. It is not a lot, but the impact is big.” Next month, they will paint a school.'],
+ gl:'community kitchen = cozinha comunitária · tired = cansado · paint = pintar · school = escola',
+ qs:[['How often does Paul volunteer?','Com que frequência o Paul é voluntário?',['Once a month.','Every Saturday.','Twice a week.','Once a year.'],'“Once a month, he volunteers…”.'],
+ ['What did the team do last Saturday?','O que a equipe fez no sábado passado?',['They made lunch.','They painted a school.','They had a meeting.','They bought food.'],'“made lunch for eighty people”. Pintar a escola é no mês que vem.'],
+ ['How did they feel?','Como eles se sentiram?',['Tired but happy.','Angry and tired.','Bored.','Sad but proud.'],'“They were tired, but they felt happy”.'],
+ ['What will they do next month?','O que vão fazer no mês que vem?',['Paint a school.','Make lunch again.','Give money.','Stop volunteering.'],'“they will paint a school”.']]},
+{title:'An email about the deadline',body:['Hi Lucas,','I saw your report this morning. It was very good, but it cost more time than we planned. The client called and said the deadline is now Thursday, not Friday.','I will review the budget today. Shall we meet tomorrow at ten? Please bring the invoices.','Thanks, Julia'],
+ gl:'planned = planejamos · deadline = prazo · budget = orçamento · invoices = faturas',
+ qs:[['What is the new deadline?','Qual é o novo prazo?',['Thursday.','Friday.','Tomorrow.','Today.'],'“the deadline is now Thursday, not Friday”.'],
+ ['What will Julia do today?','O que a Julia vai fazer hoje?',['Review the budget.','Call the client.','Write the report.','Pay the invoices.'],'“I will review the budget today”.'],
+ ['What did Julia think of the report?','O que a Julia achou do relatório?',['It was very good.','It was too short.','It was late.','She didn’t read it.'],'“It was very good”.'],
+ ['What should Lucas bring?','O que o Lucas deve levar?',['The invoices.','The report.','His laptop.','The contract.'],'“Please bring the invoices”.']]},
+{title:'A trip to London',body:['Last month, Rita flew to London for a conference. She left home at five in the morning and took a taxi to the airport. The taxi cost a lot, but she was not late.','At the conference, she met people from ten countries. She rarely speaks English at work, so she was nervous. On the last day she ran a small meeting, and everybody understood her. She will go back next year.'],
+ gl:'flew = voou · nervous = nervosa · everybody = todo mundo · understood = entendeu · go back = voltar',
+ qs:[['Why did Rita go to London?','Por que a Rita foi a Londres?',['For a conference.','For a holiday.','To see her family.','To study.'],'“flew to London for a conference”.'],
+ ['How did she get to the airport?','Como ela foi ao aeroporto?',['By taxi.','By bus.','By train.','She drove.'],'“took a taxi to the airport”.'],
+ ['Why was she nervous?','Por que ela estava nervosa?',['She rarely speaks English at work.','She was late.','She lost her ticket.','The taxi cost a lot.'],'“She rarely speaks English at work, so she was nervous”.'],
+ ['What did she do on the last day?','O que ela fez no último dia?',['She ran a small meeting.','She flew home.','She met her boss.','She bought gifts.'],'“On the last day she ran a small meeting”. run a meeting = conduzir uma reunião.']]}
+];
+let lastText=-1;
+function readGen(){let i;do{i=Math.floor(Math.random()*TEXTS.length);}while(i===lastText);lastText=i;const x=TEXTS[i];
+  return x.qs.map(q=>({t:'mc',q:q[0],sub:q[1],opts:q[2],why:q[3],text:{title:x.title,body:x.body,gl:x.gl}}));}
+const tipRead=()=>`<h2>Leitura e interpretação</h2><p>Você lê um texto curto em inglês e responde quatro perguntas. São ${TEXTS.length} textos; cada vez vem um diferente do anterior.</p>
+<div class="rule"><b>Como ler</b><p>Leia uma vez sem parar, só para pegar a ideia. Depois leia as perguntas e volte ao texto para achar a resposta. As palavras mais difíceis estão traduzidas embaixo.</p></div>`;
+
+// conversação: [pergunta, tradução, resposta modelo, tradução]
+const TALKS=[
+{id:'vol',name:'Voluntariado e comunidade',sub:'Tema de dezembro do Spit it Out',role:'a friendly classmate in a conversation club about volunteering and community impact',qs:[
+['Do you volunteer? How often?','Você faz trabalho voluntário? Com que frequência?','I rarely volunteer, but I will start next year.','Raramente faço, mas vou começar no ano que vem.'],
+['Did you help anyone last month?','Você ajudou alguém no mês passado?','Yes, I gave some clothes to a local charity.','Sim, dei roupas para uma instituição do bairro.'],
+['What does your community need?','Do que a sua comunidade precisa?','I think it needs more activities for children.','Acho que precisa de mais atividades para crianças.'],
+['Will your company help the community?','Sua empresa vai ajudar a comunidade?','I hope so. I will talk to my manager.','Espero que sim. Vou falar com meu gerente.']]},
+{id:'status',name:'Reunião de andamento',sub:'Contar o que foi feito e o que falta',role:'a project manager in a short status meeting',qs:[
+['What did you do last week?','O que você fez na semana passada?','I met the client and made the report.','Encontrei o cliente e fiz o relatório.'],
+['Were there any problems?','Houve algum problema?','Yes, the invoice was late, but we paid it.','Sim, a fatura atrasou, mas nós pagamos.'],
+['What will you do this week?','O que você vai fazer nesta semana?','I will review the budget and call the team.','Vou revisar o orçamento e ligar para a equipe.'],
+['Will you finish before the deadline?','Você vai terminar antes do prazo?','Yes, I will finish on Thursday.','Sim, vou terminar na quinta.']]},
+{id:'agenda',name:'Marcar uma reunião',sub:'Combinar dia, hora e pauta',role:'a client who wants to schedule a meeting',qs:[
+['Shall we meet this week?','Vamos nos reunir nesta semana?','Yes. I am available on Wednesday.','Sim. Estou disponível na quarta.'],
+['What time is good for you?','Que horas é bom para você?','Ten o’clock is good for me.','Dez horas é bom para mim.'],
+['What will we talk about?','Sobre o que vamos falar?','We will talk about the price and the contract.','Vamos falar do preço e do contrato.'],
+['Will your manager join us?','Seu gerente vai participar?','No, he won’t. He is busy this week.','Não vai. Ele está ocupado nesta semana.']]},
+{id:'small',name:'Conversa antes da reunião',sub:'Fim de semana, rotina, viagem',role:'a colleague making small talk before a meeting',qs:[
+['How was your weekend?','Como foi seu fim de semana?','It was great. I saw some friends.','Foi ótimo. Vi uns amigos.'],
+['What did you eat?','O que você comeu?','We ate pizza and drank some juice.','Comemos pizza e tomamos suco.'],
+['What do you usually do on Saturdays?','O que você costuma fazer aos sábados?','I usually run in the park.','Normalmente corro no parque.'],
+['What will you do next weekend?','O que você vai fazer no próximo fim de semana?','I will stay at home and rest.','Vou ficar em casa e descansar.']]}
+];
+
+/* ============ dicas (resumo antes de cada lição) ============ */
+const tipFreq=()=>`<h2>Advérbios de frequência</h2><p>Dizem <b>com que frequência</b> você faz algo.</p>
+<div class="ladder">${[['always','sempre',100],['usually','normalmente',85],['often','frequentemente',70],['sometimes','às vezes',50],['occasionally','ocasionalmente',30],['seldom','raramente',15],['rarely','raramente',10],['never','nunca',0]]
+.map(r=>`<div class="lr"><b>${r[0]}</b><div class="t"><i style="width:${r[2]}%"></i></div><small>${r[2]}%</small><em>${r[1]}</em></div>`).join('')}</div>
+<h3>Onde colocar na frase?</h3>
+<div class="rule"><b>ANTES do verbo principal</b><p>always, usually, often, sometimes, occasionally, seldom, rarely, never</p><p class="ex">I <u>always</u> drink coffee.<small>Eu sempre bebo café.</small></p></div>
+<div class="rule b2"><b>DEPOIS do verbo, no fim da frase</b><p>once a day (1 vez por dia), twice a week (2 vezes por semana), every day, daily, monthly, on Saturdays, at weekends, once in a blue moon (muito raramente)</p><p class="ex">I go to the gym <u>twice a week</u>.<small>Eu vou à academia duas vezes por semana.</small></p></div>
+<div class="rule b3"><b>Extra: com o verbo “to be”</b><p>o advérbio vem <b>depois</b> dele.</p><p class="ex">She is <u>always</u> late.<small>Ela está sempre atrasada.</small></p></div>`;
+const tipVerbs=g=>`<h2>Verbos irregulares</h2><p>No passado simples, estes verbos <b>mudam de forma</b>. Nunca coloque -ed neles: <b>ate</b>, não “eated”.</p>
+<div class="tblwrap"><table class="vt"><thead><tr><th>Infinitivo</th><th>Passado</th><th>Particípio</th><th>Significado</th><th></th></tr></thead><tbody>${g.map(v=>`<tr><td>${v[0]}</td><td class="p">${v[1]}</td><td>${v[2]}</td><td class="pt">${v[3]}</td><td>${spk(v[0]+', '+v[1])}</td></tr>`).join('')}</tbody></table></div>
+<p class="ex" style="font-size:16px">Dica: toque no alto-falante para ouvir o verbo.</p>`;
+const tipTobe=()=>`<h2>Was e were</h2><p>São o passado do verbo <b>to be</b> (ser / estar).</p>
+<div class="rule"><b>was</b> → I, he, she, it<p class="ex">She <u>was</u> at home.<small>Ela estava em casa.</small></p></div>
+<div class="rule b2"><b>were</b> → you, we, they<p class="ex">We <u>were</u> in the office.<small>Nós estávamos no escritório.</small></p></div>
+<h3>Negativa e pergunta</h3>
+<div class="rule b3"><p><b>Negativa:</b> was not (wasn’t), were not (weren’t)</p><p class="ex">He wasn’t late.<small>Ele não estava atrasado.</small></p><p><b>Pergunta:</b> o verbo vai para o começo</p><p class="ex"><u>Were</u> you tired?<small>Você estava cansado?</small></p></div>`;
+const tipWill=()=>`<h2>Will e shall</h2><p>Falam do <b>futuro</b>. Depois deles, o verbo fica simples (sem “to”, sem -s, sem -ed).</p>
+<div class="rule"><b>will</b> + verbo (todas as pessoas)<p class="ex">I <u>will</u> send the report.<small>Eu enviarei o relatório.</small></p></div>
+<div class="rule b2"><b>Negativa:</b> will not = won’t<p class="ex">She <u>won’t</u> be late.<small>Ela não vai se atrasar.</small></p></div>
+<div class="rule b3"><b>Pergunta:</b> Will + pessoa + verbo<p class="ex"><u>Will</u> you come?<small>Você vai vir?</small></p></div>
+<div class="rule"><b>shall</b> (só com I e we): oferecer ou sugerir<p class="ex"><u>Shall</u> we start?<small>Vamos começar?</small></p><p class="ex"><u>Shall</u> I help you?<small>Quer que eu te ajude?</small></p></div>`;
+const tipBiz=()=>`<h2>Mini-diálogos de reunião</h2><p>Leia a fala do colega (a tradução aparece embaixo) e escolha a <b>melhor resposta</b>. Depois de responder, você vê a tradução da resposta certa.</p>
+<div class="rule"><p>Aqui você junta tudo: passado (<b>made, met, forgot</b>), futuro (<b>will, shall</b>), <b>was / were</b> e advérbios como <b>usually</b>.</p></div>`;
+const tipVocab=()=>`<h2>Vocabulário</h2><p>Palavras e frases para reuniões, prazos e trabalho voluntário (tema de dezembro).</p>
+<div class="rule"><p>Este quiz mistura inglês → português e português → inglês. Para decorar de verdade, use também os <b>flashcards</b>: eles repetem mais as palavras que você erra.</p></div>`;
+
+FREQ.push(
+{t:'mc',q:'We ___ have problems with this client.',sub:'De vez em quando temos problemas com este cliente.',opts:['occasionally','daily','never','every day'],why:'occasionally = de vez em quando, antes do verbo.',say:'We occasionally have problems with this client.'},
+{t:'mc',q:'I check my email ___.',sub:'Eu olho meu e-mail diariamente.',opts:['daily','always','seldom','usually'],why:'daily (diariamente) vai no fim. always, seldom e usually iriam antes de check.',say:'I check my email daily.'},
+{t:'mc',q:'Our manager sends a report ___.',sub:'Nosso gerente envia um relatório todo mês.',opts:['monthly','always','rarely','often'],why:'monthly = mensalmente, no fim da frase.',say:'Our manager sends a report monthly.'},
+{t:'order',pt:'Eu raramente chego cedo.',a:'I seldom arrive early.',why:'seldom antes do verbo arrive.'},
+{t:'order',pt:'Eles jogam futebol aos sábados.',a:'They play football on Saturdays.',why:'on Saturdays vem no fim.'},
+{t:'order',pt:'Ele de vez em quando trabalha em casa.',a:'He occasionally works at home.',why:'occasionally antes do verbo works.'});
+BIZ.push(
+{t:'mc',q:'The deadline is tomorrow. Will you be ready?',sub:'O prazo é amanhã. Você vai estar pronto?',opts:['Yes, I will finish it tonight. | Sim, vou terminar hoje à noite.','Yes, I finished it tomorrow.','Yes, I was ready tomorrow.','Yes, I will finishing tonight.'],why:'Plano futuro: will + finish.',say:'Yes, I will finish it tonight.'},
+{t:'mc',q:'Did the client pay the invoice?',sub:'O cliente pagou a fatura?',opts:['Yes, they paid it on Monday. | Sim, pagaram na segunda.','Yes, they pay it last Monday.','Yes, they payed it on Monday.','Yes, they will paid it.'],why:'pay → paid. A forma “payed” está errada aqui.',say:'Yes, they paid it on Monday.'},
+{t:'mc',q:'What are your plans for next month?',sub:'Quais são seus planos para o mês que vem?',opts:['We will hire two people. | Vamos contratar duas pessoas.','We hired two people next month.','We will hired two people.','We was hire two people.'],why:'next month = futuro, will + hire.',say:'We will hire two people.'},
+{t:'mc',q:'How was the meeting with the client?',sub:'Como foi a reunião com o cliente?',opts:['It was good. They were happy with the price. | Foi boa. Eles ficaram felizes com o preço.','It were good. They was happy with the price.','It is good yesterday.','It will good.'],why:'it → was, they → were.',say:'It was good. They were happy with the price.'},
+{t:'mc',q:'We need more time. What shall we do?',sub:'Precisamos de mais tempo. O que vamos fazer?',opts:['Shall we call the client? | Vamos ligar para o cliente?','Did we called the client?','We calls the client?','Shall we called the client?'],why:'Shall we + verbo no infinitivo faz uma sugestão.',say:'Shall we call the client?'},
+{t:'mc',q:'Do you ever work at weekends?',sub:'Você trabalha nos fins de semana?',opts:['I rarely work at weekends. | Raramente trabalho nos fins de semana.','I work rarely at weekends always.','I am rarely work at weekends.','I rarely worked at weekends tomorrow.'],why:'rarely antes do verbo, at weekends no fim.',say:'I rarely work at weekends.'});
+TALKS.push(
+{id:'eu',name:'Falar de você',sub:'Apresentação, trabalho e rotina',role:'a new colleague who wants to get to know the student',qs:[
+['What do you do?','Em que você trabalha?','I work in an office with a small team.','Trabalho em um escritório com uma equipe pequena.'],
+['What do you usually do in the morning?','O que você costuma fazer de manhã?','I usually read my emails and drink coffee.','Normalmente leio meus e-mails e tomo café.'],
+['Why did you start to study English?','Por que você começou a estudar inglês?','I started because I have meetings in English.','Comecei porque tenho reuniões em inglês.'],
+['What will you do with your English?','O que você vai fazer com o seu inglês?','I will talk to clients from other countries.','Vou falar com clientes de outros países.']]},
+{id:'prazo',name:'Prazos e atrasos',sub:'Explicar um problema e combinar um novo prazo',role:'a client who is worried about a late project',qs:[
+['Why is the project late?','Por que o projeto está atrasado?','We had a problem with the contract.','Tivemos um problema com o contrato.'],
+['When did you see the problem?','Quando você viu o problema?','I saw it on Monday and told my manager.','Vi na segunda e contei ao meu gerente.'],
+['What is the new deadline?','Qual é o novo prazo?','We will finish on Friday.','Vamos terminar na sexta.'],
+['How often will you send me news?','Com que frequência você vai me mandar notícias?','I will send you an email every day.','Vou te mandar um e-mail todo dia.']]});
+
+// erros comuns de brasileiros: [errado, certo, por quê]
+const VERR=[['I eated lunch.','I ate lunch.','Verbo irregular não recebe -ed.'],['She maked a mistake.','She made a mistake.','make vira made.'],['Yesterday I go to work.','Yesterday I went to work.','Com yesterday, o verbo vai para o passado.']];
+const COMMON={
+freq:[['I go always to work.','I always go to work.','Em inglês o advérbio fica antes do verbo principal.'],['I never don’t eat meat.','I never eat meat.','never já é negativo, não junte com don’t.'],['I go to the gym two times for week.','I go to the gym twice a week.','“Por semana” é a week, não for week.']],
+v1:VERR,v2:[['I forgetted the password.','I forgot the password.','forget vira forgot.'],['He did gave me the files.','He gave me the files.','Na afirmação não se usa did.'],['I have a meeting yesterday.','I had a meeting yesterday.','have vira had no passado.']],
+v3:[['He sayed yes.','He said yes.','say vira said, e se pronuncia “séd”.'],['I putted it here.','I put it here.','put, let e cost não mudam no passado.'],['We meeted the client.','We met the client.','meet vira met.']],
+tobe:[['We was tired.','We were tired.','we, you e they usam were.'],['I were at home.','I was at home.','I, he, she e it usam was.'],['Did you were late?','Were you late?','Com to be não se usa did.']],
+transf:[['I didn’t went.','I didn’t go.','Depois de didn’t, o verbo volta ao infinitivo.'],['You came yesterday?','Did you come yesterday?','Em inglês a pergunta precisa de did.'],['She not will come.','She won’t come.','O not vem depois de will.']],
+will:[['I will to call you.','I will call you.','Não use to depois de will.'],['She will calls me.','She will call me.','Depois de will o verbo não recebe -s.'],['Will we start? (sugerindo)','Shall we start?','Para sugerir algo ao grupo, use shall.']],
+biz:[['I have 30 years.','I am 30 years old.','Idade em inglês usa to be.'],['Let’s to start.','Let’s start.','Não use to depois de let’s.'],['I will do a meeting.','I will have a meeting.','“Fazer reunião” é have a meeting.']],
+vocab:[['the agenda = agenda pessoal','agenda = pauta','Agenda pessoal é schedule ou calendar.'],['assist a meeting','attend a meeting','“Assistir/participar” é attend. assist é ajudar.'],['pretend to finish','intend to finish','pretend é fingir. “Pretender” é intend.']]};
+const commonHtml=id=>COMMON[id]?`<div class="box"><h2>Erros que brasileiro costuma fazer</h2>${COMMON[id].map(e=>`<div class="err"><s>${esc(e[0])}</s><br><b>${esc(e[1])}</b>${id==='vocab'?'':spk(e[1])}<small>${esc(e[2])}</small></div>`).join('')}</div>`:'';
+
+// frase de exemplo no verso do cartão
+const VEX=Object.fromEntries(`meeting|We have a meeting at ten.
+deadline|The deadline is on Friday.
+schedule|My schedule is full today.
+report|I sent the report yesterday.
+client|The client was happy.
+budget|The budget is small this year.
+invoice|She paid the invoice.
+agenda|What is on the agenda today?
+attend|I will attend the meeting.
+postpone|They postponed the call.
+cancel|We will cancel the order.
+review|I will review the contract.
+follow up|I will follow up tomorrow.
+feedback|Thank you for your feedback.
+goal|Our goal is to sell more.
+team|My team is great.
+manager|My manager is on holiday.
+volunteer|Paul is a volunteer.
+community|We help the community.
+impact|It had a big impact.
+donation|They made a donation.
+support|We support this project.
+improve|I want to improve my English.
+achieve|We achieved our goal.
+challenge|This is a big challenge.
+opportunity|It is a good opportunity.
+office|I was at the office.
+colleague|My colleague helped me.
+boss|My boss is never late.
+company|The company is growing.
+customer|The customer has a question.
+sales|Sales were good last month.
+price|The price is too high.
+contract|They signed the contract.
+agreement|We have an agreement.
+delay|Sorry for the delay.
+task|I finished this task.
+issue|We had an issue yesterday.
+solution|She found a solution.
+result|The result was good.
+growth|We expect growth next year.
+profit|The profit was small.
+hire|We will hire two people.
+sign|Please sign here.
+share|I will share my screen.
+explain|Can you explain this?
+available|I am available on Monday.
+busy|He was busy yesterday.
+early|I usually arrive early.
+late|She is never late.`.split('\n').map(l=>l.split('|')));
+
+const MODS=[
+ {id:'freq',name:'Advérbios de frequência',sub:'always, never, once a day…',tip:tipFreq,gen:()=>pick(FREQ,8)},
+ {id:'v1',name:'Verbos irregulares 1',sub:'begin → eat',tip:()=>tipVerbs(VGROUPS[0]),gen:()=>VGROUPS[0].map(v=>verbQ(v))},
+ {id:'v2',name:'Verbos irregulares 2',sub:'feel → leave',tip:()=>tipVerbs(VGROUPS[1]),gen:()=>VGROUPS[1].map(v=>verbQ(v))},
+ {id:'v3',name:'Verbos irregulares 3',sub:'let → take',tip:()=>tipVerbs(VGROUPS[2]),gen:()=>VGROUPS[2].map(v=>verbQ(v))},
+ {id:'tobe',name:'Was e were',sub:'Verbo to be no passado',tip:tipTobe,gen:()=>pick(TOBE,9)},
+ {id:'transf',name:'Afirmar, negar e perguntar',sub:'She came, she didn’t come, did she come?',tip:tipTransf,gen:()=>pick(TRANSF,8)},
+ {id:'will',name:'Futuro com will e shall',sub:'I will send, shall we start?',tip:tipWill,gen:()=>pick(WILL,9)},
+ {id:'biz',name:'Reuniões de negócios',sub:'Mini-diálogos para o dia a dia',tip:tipBiz,gen:()=>pick(BIZ,6)},
+ {id:'vocab',name:'Vocabulário',sub:'Palavras e frases úteis',tip:tipVocab,alt:{label:'Abrir flashcards',act:'cards'},gen:()=>pick(VOCAB.map((x,i)=>i),10).map(vocabQ)},
+ {id:'read',name:'Leitura e interpretação',sub:'Textos curtos com perguntas',tip:tipRead,gen:readGen}
+];
+if('speechSynthesis' in window)MODS.push({id:'listen',name:'Escuta',sub:'Ouvir e reconhecer a frase',tip:tipHear,gen:()=>pick(HEAR,8)});
+
+const BADGES=[
+ {id:'first',n:'Primeiro passo',d:'Termine uma lição',t:()=>S.lessons>=1},
+ {id:'s3',n:'3 dias seguidos',d:'Estude 3 dias em sequência',t:()=>S.streak>=3},
+ {id:'s7',n:'Semana completa',d:'7 dias em sequência',t:()=>S.streak>=7},
+ {id:'c10',n:'Combo 10',d:'10 acertos seguidos',t:()=>S.maxCombo>=10},
+ {id:'sp',n:'Relâmpago',d:'300 pontos no sprint',t:()=>S.bestSprint>=300},
+ {id:'x100',n:'100 pontos',d:'Junte 100 pontos',t:()=>S.xp>=100},
+ {id:'x500',n:'500 pontos',d:'Junte 500 pontos',t:()=>S.xp>=500},
+ {id:'cards',n:'Memória afiada',d:'Revise 30 cartões',t:()=>S.cards>=30},
+ {id:'talk',n:'Quebrou o gelo',d:'Termine uma conversa',t:()=>S.talks>=1},
+ {id:'all',n:'Livro completo',d:'3 estrelas em todas as unidades',t:()=>MODS.every(m=>(S.done[m.id]||0)>=3)}
+];
+function checkBadges(){const nw=[];BADGES.forEach(b=>{if(!S.badges[b.id]&&b.t()){S.badges[b.id]=1;nw.push(b);}});if(nw.length){save();toast('Conquista: '+nw.map(b=>b.n).join(', '));}return nw;}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200);}
+
+/* ============ IA (opcional) ============ */
+let sample=null;
+try{if(window.claude&&window.claude.use){window.claude.use('sample').then(s=>{sample=s;if(view==='home')render();}).catch(()=>{});}}catch(e){}
+
+/* ============ navegação ============ */
+let view='home',L=null,SP=null,CD=null,R=null,TIP=null,TUT={out:null,busy:false,text:''};
+const app=$('#app');
+let tab='hoje';
+const TABS={hoje:['Hoje','<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>'],unidades:['Unidades','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>'],praticar:['Praticar','<path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/>'],progresso:['Progresso','<path d="M5 20v-7M12 20V5M19 20v-11"/>']};
+const ico=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const nav=(t,act='home',right='')=>`<header class="nav"><button data-act="${act}" aria-label="Voltar">${ico('<path d="M15 5l-7 7 7 7"/>')}</button><b>${t}</b>${right}</header>`;
+const scr=(h,c='')=>`<main class="scroll ${c}">${h}</main>`;
+const dock=h=>`<div class="dock">${h}</div>`;
+const tabbar=()=>`<nav class="tabs" aria-label="Seções">${Object.keys(TABS).map(k=>`<button data-act="tab" data-id="${k}" ${k===tab?'aria-current="page"':''}>${ico(TABS[k][1])}${TABS[k][0]}</button>`).join('')}</nav>`;
+const hashOf=()=>view==='home'?tab:({tip:'aula',lesson:'licao',sprint:'relogio',cards:'cartoes',result:'resultado',tutor:'corrigir',talks:'conversas',talk:'conversa',ref:'dicionario'})[view];
+let calm=0;
+function go(v){
+  if(v==='result')calm=Date.now()+450;
+  if(v!=='sprint'&&SP&&SP.timer){clearInterval(SP.timer);SP.timer=null;}
+  if(v!==view)hush();
+  view=v;render();const m=$('.scroll');if(m){m.scrollTop=0;m.classList.add('in');}
+  setHash(back);back=false;
+}
+let back=false;
+function setHash(rep){try{const h=hashOf();if(location.hash.slice(1)===h)return;if(rep)location.replace('#'+h);else location.hash=h;}catch(e){}}
+function render(){
+  const o=$('.scroll'),y=o?o.scrollTop:0;
+  ({home:viewHome,tip:viewTip,lesson:viewLesson,sprint:viewSprint,cards:viewCards,result:viewResult,tutor:viewTutor,talks:viewTalks,talk:viewTalk,ref:viewRef})[view]();
+  if(/^(tip|tutor|talks|talk|ref)$/.test(view))app.insertAdjacentHTML('beforeend',tabbar().replace('class="tabs"','class="tabs side"'));
+  const m=$('.scroll');if(m){if(view==='home')m.classList.add('t-'+tab);else if(view==='talks')m.classList.add('talks');m.scrollTop=y;}
+}
+// botão voltar do celular: volta dentro do app
+addEventListener('hashchange',()=>{
+  const h=location.hash.slice(1);if(h===hashOf())return;back=true;
+  if(TABS[h]){tab=h;return go('home');}
+  const v={aula:TIP&&'tip',corrigir:sample&&'tutor',conversas:'talks',conversa:TK&&'talk',dicionario:'ref'}[h];
+  go(v||'home');
+});
+function askQuit(){
+  if(!L||(!L.done&&!L.combo&&L.queue.length===L.total))return go('home');
+  const d=document.createElement('div');d.className='sheet';
+  d.innerHTML='<div role="dialog" aria-modal="true" aria-label="Sair da lição"><h2>Sair da lição?</h2><p>Os pontos desta lição se perdem. Os erros ficam guardados para revisar.</p><div class="stack"><button class="btn" data-act="stay">Continuar estudando</button><button class="btn ghost" data-act="home">Sair</button></div></div>';
+  app.appendChild(d);d.querySelector('button').focus();
+}
+
+/* ============ início ============ */
+function stars(n){return n?`<span class="stars" aria-label="${n} de 3 estrelas">${'★'.repeat(n)}<b>${'★'.repeat(3-n)}</b></span>`:'';}
+const li=(act,nm,sb,rt,off)=>`<li><button data-act="${act}" ${off?'disabled':''}><span class="nm">${nm}</span><span class="rt">${rt||''}</span><span class="sb">${sb}</span></button></li>`;
+function weekRow(){
+  const n=streakNow(),end=S.last===today()?0:1;let h='';
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const on=i>=end&&i<end+n;
+    h+=`<div class="${on?'on':''} ${i===0?'td':''}">${'DSTQQSS'[d.getDay()]}<i>${d.getDate()}</i></div>`;}
+  return`<div class="week" role="img" aria-label="${n} dias seguidos de estudo">${h}</div>`;
+}
+function viewHome(){
+  rollDay();
+  const lv=levelInfo(),st=streakNow(),nx=MODS.find(m=>!S.done[m.id])||MODS.find(m=>S.done[m.id]<3);
+  let h='';
+  if(tab==='hoje'){
+    h=`<header class="top"><h1>Destrava</h1><p>${st?`${st} ${st===1?'dia':'dias seguidos'} de inglês`:'Oi, Lucas. Vamos começar hoje?'}</p>${weekRow()}</header>`+scr(`
+    ${CLOUD.st==='no'?`<ul class="toc plain" style="margin-bottom:12px">${S.xp?li('backup','Guardar meu progresso','Copie o código antes de fechar'):li('backup','Recuperar meu progresso','Já estudou antes? Cole seu código')}</ul>`:CLOUD.st==='wait'&&!S.xp?'<p class="hint" role="status" style="margin:0 4px 10px">Procurando seu progresso salvo…</p>':''}
+    <div class="box"><div class="goal"><span>Meta de hoje</span><b>${S.dayXP}/${GOAL}</b></div><div class="prog"><i style="width:${Math.min(100,S.dayXP/GOAL*100)}%"></i></div></div>
+    ${nx?`<div class="box"><h2>${esc(nx.name)}</h2><p>${S.done[nx.id]?'Refaça para chegar às três estrelas.':'Sua próxima unidade, com explicação antes.'}</p><button class="btn" data-act="mod" data-id="${nx.id}">Estudar</button></div>`:''}
+    <ul class="toc plain">${li('ref','Dicionário','Procure em português ou em inglês')}${li('mix','Treino misto','12 questões de tudo o que você estudou')}${li('talks','Conversação','Por escrito, com correção')}${S.wrong.length?li('review','Meus erros','Refaça o que você errou',S.wrong.length):''}</ul>`);
+  }else if(tab==='unidades'){
+    h=`<header class="bigtitle"><h1>Unidades</h1></header>`+scr(`<ol class="toc">${MODS.map((m,i)=>`<li><button data-act="mod" data-id="${m.id}"><span class="no">${i+1}</span><span class="nm">${esc(m.name)}</span><span class="rt">${stars(S.done[m.id]||0)}</span><span class="sb">${esc(m.sub)}</span></button></li>`).join('')}</ol>`);
+  }else if(tab==='praticar'){
+    h=`<header class="bigtitle"><h1>Praticar</h1></header>`+scr(`<ul class="toc plain">
+    ${li('ref','Dicionário','Procure em português ou em inglês')}
+    ${li('talks','Conversação','Converse por escrito, com correção')}
+    ${sample?li('tutor','Perguntar ao professor','Tire dúvidas, corrija ou traduza uma frase'):''}
+    ${li('sprint','Verbos contra o relógio','60 segundos',S.bestSprint?'recorde '+S.bestSprint:'')}
+    ${li('cards','Cartões de vocabulário','Dez por vez, os que você erra voltam mais')}
+    ${li('mix','Treino misto','12 questões variadas')}
+    ${li('review','Meus erros',S.wrong.length?'Refaça as questões que você errou':'As questões que você errar ficam aqui',S.wrong.length||'',!S.wrong.length)}</ul>`);
+  }else{
+    h=`<header class="bigtitle"><h1>Progresso</h1></header>`+scr(`
+    <div class="box"><h2>Nível ${lv.n}: ${lv.name}</h2><p>Faltam ${lv.per-lv.into} pontos para o próximo.</p><div class="prog"><i style="width:${lv.into/lv.per*100}%"></i></div></div>
+    <div class="box"><h2>Guardar progresso</h2><p id="snote">${saveNote()}</p><button class="btn ghost" data-act="backup">${S.xp?'Guardar ou recuperar':'Recuperar com código'}</button></div>
+    <div class="box nums"><div><b>${S.xp}</b><span>pontos</span></div><div><b>${st}</b><span>${st===1?'dia seguido':'dias seguidos'}</span></div><div><b>${MODS.filter(m=>S.done[m.id]).length}/${MODS.length}</b><span>unidades feitas</span></div><div><b>${S.bestSprint}</b><span>recorde no relógio</span></div></div>
+    <div class="sec"><h2>Conquistas</h2></div><div class="box" style="padding-block:4px"><div class="badges3">${BADGES.map(b=>`<div class="badge ${S.badges[b.id]?'on':'off'}"><b>${b.n}${S.badges[b.id]?' ✓':''}</b>${b.d}</div>`).join('')}</div></div>
+    <div class="sharerow"><claude-share></claude-share></div>`);
+  }
+  app.innerHTML=h+tabbar();
+}
+function mixGen(){
+  const un=MODS.filter(m=>S.done[m.id]&&!/^(v\d|vocab|read|listen)$/.test(m.id));
+  const pool=(un.length?un:[MODS[0]]).flatMap(m=>m.gen());
+  const w=pick(S.wrong.filter(q=>!q.text),3);
+  const out=[...w,...pick(VERBS,3).map(v=>verbQ(v)),...pick(VOCAB.map((x,i)=>i),2).map(vocabQ)];
+  const ks=new Set(out.map(qkey));
+  for(const q of shuffle(pool)){if(out.length>=12)break;if(!ks.has(qkey(q))){ks.add(qkey(q));out.push(q);}}
+  while(out.length<12)out.push(vocabQ(Math.floor(Math.random()*VOCAB.length)));
+  return shuffle(out);
+}
+
+/* ============ ouvir (voz do aparelho) ============ */
+function speak(t,o={}){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=o.rate||.8;s.speak(u);}catch(e){}}
+function hush(){try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}}
+const spkAI=spk;
+
+/* conversa sem internet nem conta: perguntas prontas e correção dos erros mais comuns */
+const MORE=[['go','went'],['send','sent'],['know','knew'],['think','thought'],['buy','bought'],['tell','told'],['find','found'],['speak','spoke'],['write','wrote'],['sell','sold'],['spend','spent'],['sleep','slept'],['understand','understood'],['teach','taught']];
+function findMistake(txt){
+  const ALL=[...VERBS,...MORE];
+  const x=' '+norm(txt)+' ',W=txt.trim().replace(/[.!?]+$/,'');
+  if(/[ãõçáéíóúâêô]/i.test(txt)||/ (eu|nao|sim|voce|ontem|amanha|fui|estava|trabalho|muito) /.test(x))return{pt:1};
+  const fix=(a,b,why)=>({right:W.replace(a,b),fix:why});
+  for(const v of ALL){const e=v[0].endsWith('e')?v[0]+'d':v[0]+'ed',alts=[e,v[0]+v[0].slice(-1)+'ed'];if(v[0]==='pay')alts.push('payed');
+    for(const a of alts)if(x.includes(' '+a+' '))return fix(new RegExp('\\b'+a+'\\b','i'),v[1],`${v[0]} é irregular: no passado vira ${v[1]}.`);}
+  let m;
+  if((m=x.match(/ (we|you|they) was /)))return fix(/\bwas\b/i,'were',`Com ${m[1]} usamos were.`);
+  if(!/ if /.test(x)&&(m=x.match(/ (i|he|she|it) were /)))return fix(/\bwere\b/i,'was',`Com ${m[1]==='i'?'I':m[1]} usamos was.`);
+  if(/ will to /.test(x))return fix(/\bwill to\b/i,'will','Depois de will não se usa to.');
+  if((m=x.match(/ (didnt|did not|will not|wont|will) (\w+) /))){const v=ALL.find(v=>v[1]===m[2]&&v[0]!==v[1]);if(v)return fix(new RegExp('\\b'+m[2]+'\\b','i'),v[0],`Depois de ${{didnt:'didn’t',wont:'won’t'}[m[1]]||m[1]}, o verbo fica no infinitivo: ${v[0]}.`);}
+  if((m=x.match(/ (am|is|are|was|were) (go|have|do|work|make|see|call|send) /)))return null;
+  if((m=x.match(/ i (go|work|drink|eat|have|read|run) (always|usually|often|sometimes|rarely|never) /)))return fix(new RegExp(m[1]+' '+m[2],'i'),m[2]+' '+m[1],`${m[2]} vem antes do verbo.`);
+  if((m=x.match(/ (yesterday|last (week|month|year|weekend)) /))){const g=x.match(/ (i|we|they|you|he|she) (\w+) /),v=g&&ALL.find(v=>v[0]===g[2]&&v[0]!==v[1]);if(v)return fix(new RegExp('\\b'+v[0]+'\\b','i'),v[1],`${m[1]} fala do passado: ${v[0]} vira ${v[1]}.`);}
+  return null;
+}
+const ACK=[['Thank you.','Obrigado.'],['That is interesting.','Que interessante.'],['I understand.','Entendi.'],['Good.','Muito bem.']];
+function localReply(t){
+  const n=t.log.filter(m=>m.me).length,q=t.t.qs[n-1],me=t.log[t.log.length-1],e=findMistake(me.en),nx=t.t.qs[n],a=ACK[(n-1)%ACK.length];
+  if(e&&e.pt){me.fix='Você respondeu em português. Em inglês pode ser assim.';me.right=q[2];}
+  else if(e){me.fix=e.fix;me.right=e.right;}
+  else me.cmp=q[2];
+  if(nx){t.log.push({en:a[0]+' '+nx[0],pt:a[1]+' '+nx[1]});t.hint={en:nx[2],pt:nx[3]};}
+  else{t.log.push({en:'It was nice to talk to you. See you!',pt:'Foi bom conversar com você. Até mais!'});t.hint=null;t.over=true;}
+  addXP(5);checkBadges();return t.log[t.log.length-1].en;
+}
+
+/* ============ conversação ============ */
+let TK=null;
+const TKEY='destrava-conversa';
+const newTalk=id=>({t:TALKS.find(x=>x.id===id),open:{},chat:false,log:[],draft:'',busy:false,err:'',hint:null,showHint:false,note:'',over:false});
+function viewTalks(){
+  app.innerHTML=nav('Conversação')+scr(`<p style="margin:0 4px 14px">Escolha um assunto para conversar por escrito.</p>
+  <ul class="toc plain">${TALKS.map(t=>`<li><button data-act="talk" data-id="${t.id}"><span class="nm">${t.name}</span><span class="rt"></span><span class="sb">${t.sub}</span></button></li>`).join('')}</ul>`);
+}
+function talkDock(){
+  if(TK.over)return dock('<button class="btn" data-act="endtalk">Ver resultado</button>');
+  const hint=TK.hint?(TK.showHint||S.help!==false?`<div class="hintbox"><small>Você pode responder assim</small><p>${esc(TK.hint.en)}${spkAI(TK.hint.en)}</p><small>${esc(TK.hint.pt||'')}</small></div>`:''):'';
+  const hb=TK.hint&&!TK.showHint&&S.help===false?'<button class="linkbtn" data-act="hint">Não sei o que dizer</button>':'<span></span>';
+  const note=TK.note?`<p class="hint" role="status" style="margin:0 0 10px">${esc(TK.note)}</p>`:'';
+  return dock(`<div>${note}${hint}<div class="compose"><textarea id="say" class="tin" aria-label="Sua resposta em inglês" placeholder="Responda em inglês">${esc(TK.draft)}</textarea><button class="btn" data-act="say" ${TK.busy?'disabled':''}>Enviar</button></div>
+  ${TK.hint&&!TK.showHint&&S.help===false?`<div class="under">${hb}</div>`:''}</div>`);
+}
+function viewTalk(){
+  const t=TK.t;
+  if(TK.chat){
+    app.innerHTML=nav(t.name,'talks','<button class="end" data-act="endtalk">Encerrar</button>')+scr(TK.log.map((m,i)=>`<div class="bub ${m.me?'me':''}"><p>${esc(m.en)}${m.me?'':spkAI(m.en)}</p>${m.pt?(m.show||S.help!==false?`<small>${esc(m.pt)}</small>`:`<button class="linkbtn" data-act="trad" data-i="${i}">Traduzir</button>`):''}</div>${m.fix?`<div class="fixb">${m.right?`<b>${esc(m.right)}</b> ${spkAI(m.right)}<br>`:''}${esc(m.fix)}</div>`:m.cmp?`<div class="fixb cmp">Não achei erro comum. Outra resposta possível: <b>${esc(m.cmp)}</b></div>`:''}`).join('')+(TK.busy?'<div class="bub"><small>Escrevendo a resposta</small></div>':'')+(TK.err?`<p class="fixb" role="alert">${esc(TK.err)}</p>`:''))+talkDock();
+    return;
+  }
+  app.innerHTML=nav(t.name,'talks')+scr(`<div class="box"><h2>Conversa por escrito</h2><p>Seu colega pergunta, você escreve a resposta em inglês e vê a correção.</p><button class="btn" data-act="chat">Começar conversa</button>
+  <div class="seg" role="group" aria-label="Ajuda"><button data-act="help2" data-v="1" aria-pressed="${S.help!==false}">Com ajuda</button><button data-act="help2" data-v="0" aria-pressed="${S.help===false}">Sem ajuda</button></div>
+  <p class="hint" style="margin:8px 2px 0;font-size:14px">Com ajuda, aparecem a tradução e uma sugestão de resposta.</p></div>
+    <div class="sec"><h2>Prepare-se antes</h2></div>
+    ${t.qs.map((q,i)=>`<div class="bub"><p>${esc(q[0])}${spk(q[0])}</p><small>${esc(q[1])}</small></div>${TK.open[i]?`<div class="bub"  style="margin-left:auto"><p>${esc(q[2])}${spk(q[2])}</p><small>${esc(q[3])}</small></div>`:`<p style="text-align:right;margin:0 4px 16px"><button class="linkbtn" style="min-height:44px" data-act="model" data-i="${i}">Ver resposta modelo</button></p>`}`).join('')}`);
+}
+function talkBottom(){const m=$('.scroll');if(m)m.scrollTop=m.scrollHeight;}
+function startChat(){
+  const q=TK.t.qs[0];Object.assign(TK,{chat:true,log:[{en:q[0],pt:q[1]}],hint:{en:q[2],pt:q[3]},showHint:false,draft:''});render();
+}
+async function sayGo(){
+  const t=TK,txt=t.draft.trim();if(!txt||t.busy||t.over)return;
+  if(!sample){t.err='';t.note='';t.draft='';t.showHint=false;t.log.push({me:1,en:txt});localReply(t);render();talkBottom();return;}
+  t.busy=true;t.err='';t.note='';t.log.push({me:1,en:txt});t.draft='';t.showHint=false;render();talkBottom();
+  const hist=t.log.slice(-13).map(m=>(m.me?'Student: ':'You: ')+m.en).join('\n');
+  const prompt=`You are ${t.t.role}. You are talking to Lucas, a Brazilian beginner who studies frequency adverbs, past simple (irregular verbs), was/were, will/shall and business English.
+Continue the conversation: react in one short sentence to what Lucas said and ask ONE short new question. Use very simple English, at most 20 words in total. Vary questions between past, routine and future.
+Also check the student's LAST message only. Ignore missing capital letters and final punctuation. If it is in Portuguese, give the English version as the correction.
+Answer ONLY with JSON: {"reply":"your line in English","reply_pt":"translation in Brazilian Portuguese","right":"the student's sentence corrected in English, or empty string if it was already correct","fix":"why, in simple Brazilian Portuguese, max 2 short sentences, or empty string if it was already correct","hint":"a simple example answer in English the student could give to your new question","hint_pt":"its Portuguese translation"}
+Conversation:
+${hist}`;
+  try{const r=await sample.json(prompt,{modelTier:'default',cache:false});if(!r||!r.reply)throw 0;
+    const mine=t.log[t.log.length-1];mine.fix=String(r.fix||'');mine.right=mine.fix?String(r.right||''):'';
+    t.log.push({en:String(r.reply),pt:String(r.reply_pt||'')});t.hint=r.hint?{en:String(r.hint),pt:String(r.hint_pt||'')}:null;addXP(5);checkBadges();}
+  catch(e){if(e&&e.code==='not_granted'){sample=null;localReply(t);t.busy=false;if(view==='talk'&&TK===t){render();talkBottom();}return;}
+    t.log.pop();t.draft=txt;t.err='A resposta não chegou. Sua frase continua aqui embaixo; envie de novo.';}
+  t.busy=false;if(view==='talk'&&TK===t){render();talkBottom();}
+}
+function endTalk(){
+  const me=TK.log.filter(m=>m.me),bad=me.filter(m=>m.fix),t=TK;
+  if(!me.length||t.busy)return go('talks');
+  S.talks=(S.talks||0)+1;S.lessons++;addXP(10);const nb=checkBadges();
+  R={title:'Conversa encerrada',stars:null,xp:10+me.length*5,facts:[['Respostas suas',me.length],['Sem correção',`${me.length-bad.length}/${me.length}`]],nb,errs:bad.map(m=>({a:m.en,b:m.right,c:m.fix})),
+    again:()=>{TK=newTalk(t.t.id);go('talk');}};
+  go('result');
+}
+
+/* ============ dica da estação ============ */
+function viewTip(){
+  const m=MODS.find(x=>x.id===TIP);
+  app.innerHTML=nav(esc(m.name))+scr(`<div class="box tipbox">${m.tip()}</div>${commonHtml(m.id)}${m.alt?`<button class="btn ghost" data-act="${m.alt.act}">${m.alt.label}</button>`:''}`)
+  +dock(`<button class="btn" data-act="start" data-id="${m.id}">Começar exercícios</button>`);
+}
+
+/* ============ lição ============ */
+function prep(raw){
+  const q={raw,t:raw.t,retried:false};
+  if(raw.t==='mc')q.o=shuffle(raw.opts.map((x,i)=>({x,c:i===0})));
+  if(raw.t==='order')q.tokens=shuffle([...raw.a.split(' '),...(raw.extra||[])].map((w,i)=>({w,id:i})));
+  return q;
+}
+const FRONT=/^(.*) (yesterday|tomorrow|later|on mondays|on saturdays|on friday|at night|at weekends|once a month|in the morning)$/;
+function orderOK(raw,txt){
+  const ok=new Set([raw.a,...(raw.alts||[])].map(norm));
+  if(!raw.a.endsWith('?'))for(const a of[...ok]){const m=a.match(FRONT);if(m)ok.add(m[2]+' '+m[1]);const v=a.match(/^(\w+) (sometimes|usually|occasionally) (.*)$/);if(v)ok.add(v[2]+' '+v[1]+' '+v[3]);}
+  return ok.has(norm(txt));
+}
+const qkey=r=>r.t+'|'+(r.q||r.pt)+'|'+(r.a||'')+(r.audio||'');
+function startLesson(o){
+  if(!o.qs.length){toast('Nenhum erro para revisar.');return go('home');}
+  L=Object.assign({},o,{queue:o.qs.map(prep),total:o.qs.length,done:0,first:0,combo:0,maxCombo:0,xp:0,phase:'ask',sel:null,placed:[],chosen:'',ok:false,ai:''});
+  L.cur=L.queue[0];go('lesson');
+}
+function viewLesson(){
+  const q=L.cur,raw=q.raw,fb=L.phase==='fb';
+  let body='';
+  if(q.t==='mc'){
+    body=`${raw.text?`<div class="passage"><h3>${esc(raw.text.title)}</h3>${raw.text.body.map(x=>`<p>${esc(x)}</p>`).join('')}<small>${esc(raw.text.gl)}</small></div>`:''}<div class="kind">Escolha a opção certa</div><h2 class="qtext">${esc(raw.q)}</h2>${raw.sub?`<p class="qsub">${esc(raw.sub)}</p>`:''}
+    ${raw.audio?`<button class="hear" data-act="spk" data-say="${esc(raw.audio)}">${ICON_SPK} Ouvir a frase</button>`:''}<div class="opts">${q.o.map((o,i)=>{const [en,pt]=String(o.x).split(' | ');
+      let c='opt';if(fb){if(o.c)c+=' ok';else if(i===L.sel)c+=' no';}else if(i===L.sel)c+=' sel';
+      return`<button class="${c}" data-act="opt" data-i="${i}" ${fb?'disabled':''}>${esc(en)}${pt&&fb?`<small>${esc(pt)}</small>`:''}</button>`;}).join('')}</div>`;
+  }else if(q.t==='order'){
+    body=`<div class="kind">Monte a frase em inglês</div><h2 class="qtext">${esc(raw.pt)}</h2>
+    <div class="ans" aria-label="Sua frase">${L.placed.map(id=>{const t=q.tokens.find(x=>x.id===id);return`<button class="tok" data-act="untok" data-id="${id}" ${fb?'disabled':''}>${esc(t.w)}</button>`;}).join('')}</div>
+    <div class="bank">${q.tokens.map(t=>`<button class="tok ${L.placed.includes(t.id)?'gone':''}" data-act="tok" data-id="${t.id}" ${fb?'disabled':''}>${esc(t.w)}</button>`).join('')}</div>`;
+  }else{
+    body=`<div class="kind">Digite a resposta</div><h2 class="qtext">${esc(raw.q)}</h2>${raw.sub?`<p class="qsub">${esc(raw.sub)}</p>`:''}
+    <input id="ans" class="typein" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(L.typed||'')}" ${fb?'disabled':''} aria-label="Sua resposta">`;
+  }
+  let correctText='';
+  if(fb){correctText=q.t==='mc'?String(q.o.find(o=>o.c).x).split(' | ')[0]:q.t==='order'?raw.a:raw.a[0];}
+  const foot=fb?`<div class="lfoot ${L.ok?'ok':'no'}"><div class="fb"><h3>${L.ok?pick(['Certo','Isso mesmo','Correto'],1)[0]:'Não é essa'}</h3>
+     ${L.ok?'':`<p><b>Resposta:</b> ${esc(correctText)}</p>`}${raw.why?`<p>${esc(raw.why)}</p>`:''}
+     ${(raw.say||q.t==='order')?`<div class="say">${spk(raw.say||raw.a)}<span>${esc(raw.say||raw.a)}</span></div>`:''}
+     ${(!L.ok&&sample)?`<div><button class="linkbtn" data-act="help">Não entendi, me explique</button></div><div id="aihelp" class="ai" ${L.ai?'':'hidden'}>${esc(L.ai)}</div>`:''}</div>
+     <button class="btn" data-act="nxt" id="nxt">Continuar</button></div>`
+   :`<div class="lfoot">${q.t==='mc'?'<p class="wide">No teclado: a, b, c ou d para escolher e Enter para verificar</p>':''}<button class="btn" data-act="chk" id="chk" ${canCheck()?'':'disabled'}>Verificar</button></div>`;
+  app.innerHTML=`<header class="ltop"><button class="x" data-act="quit" aria-label="Sair da lição">×</button>
+   <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${L.total}" aria-valuenow="${L.done}"><i style="width:${L.done/L.total*100}%"></i></div>
+   <div class="combo ${L.combo>=2?'on':''}" title="Acertos seguidos">${L.combo>=2?L.combo+' seguidas':L.done+'/'+L.total}</div></header><main class="scroll lesson">${body}</main>${foot}`;
+  const inp=$('#ans');if(inp&&!fb)inp.focus();
+  if(fb){const b=$('#nxt');if(b)b.focus({preventScroll:true});}
+}
+function canCheck(){const q=L.cur;if(q.t==='mc')return L.sel!=null;if(q.t==='order')return L.placed.length>0;return !!(L.typed&&L.typed.trim());}
+function check(){
+  const q=L.cur,raw=q.raw;let ok=false;
+  if(q.t==='mc'){ok=q.o[L.sel].c;L.chosen=String(q.o[L.sel].x).split(' | ')[0];}
+  else if(q.t==='order'){const txt=L.placed.map(id=>q.tokens.find(t=>t.id===id).w).join(' ');L.chosen=txt;ok=orderOK(raw,txt);}
+  else{L.typed=$('#ans').value;L.chosen=L.typed;ok=raw.a.map(norm).includes(norm(L.typed));}
+  L.ok=ok;L.phase='fb';L.ai='';
+  const k=qkey(raw);
+  if(ok){L.combo++;L.maxCombo=Math.max(L.maxCombo,L.combo);L.xp+=10+(L.combo>=5?5:0);L.done++;if(!q.retried)L.first++;S.wrong=S.wrong.filter(w=>qkey(w)!==k);}
+  else{L.combo=0;if(!S.wrong.some(w=>qkey(w)===k)){S.wrong.push(raw);if(S.wrong.length>30)S.wrong.shift();}L.queue.push(Object.assign(prep(raw),{retried:true}));}
+  save();render();const o=$('.opt.ok');if(o)o.scrollIntoView({block:'nearest'});
+}
+function next(){
+  L.queue.shift();
+  if(!L.queue.length)return finishLesson();
+  L.cur=L.queue[0];L.phase='ask';L.sel=null;L.placed=[];L.typed='';L.ai='';render();if(!L.cur.raw.text)$('.scroll').scrollTop=0;else $('.qtext').scrollIntoView({block:'center'});
+}
+function finishLesson(){
+  const acc=L.first/L.total,review=!!L.mode;
+  const st=review?null:(acc>=.9?3:acc>=.7?2:1),bonus=acc===1?20:0,xp=L.xp+bonus;
+  addXP(xp);S.lessons++;S.maxCombo=Math.max(S.maxCombo,L.maxCombo);
+  if(L.modId)S.done[L.modId]=Math.max(S.done[L.modId]||0,st);
+  save();
+  const nb=checkBadges();
+  const again=L.again;
+  R={title:L.mode==='mix'?'Treino concluído':review?'Revisão concluída':'Lição concluída',stars:st,xp,facts:[['Acertos de primeira',`${L.first}/${L.total}`],['Maior combo',`x${L.maxCombo}`],['Bônus perfeito',bonus?'+20':'—']],nb,again};
+  go('result');
+}
+
+/* ============ sprint de verbos ============ */
+function sprintQ(){
+  const v=VERBS[Math.floor(Math.random()*VERBS.length)],oth=VERBS.filter(x=>x[0]!==v[0]);
+  const z=Math.random();
+  if(z<.35){const ps=[...new Set(shuffle(oth).map(x=>x[1]).filter(p=>p!==v[1]))].slice(0,3);return{big:v[4],long:1,sub:`Complete com o passado de “${v[0]}” (${v[3]})`,opts:shuffle([v[1],...ps]),ans:v[1]};}
+  if(z<.8){
+    const ps=[...new Set(shuffle(oth).map(x=>x[1]).filter(p=>p!==v[1]))].slice(0,3);
+    return{big:v[0],sub:`Passado de “${v[0]}” (${v[3]})`,opts:shuffle([v[1],...ps]),ans:v[1]};
+  }
+  const is=shuffle(oth).slice(0,3).map(x=>x[0]);
+  return{big:v[1],sub:`Qual é o infinitivo de “${v[1]}”?`,opts:shuffle([v[0],...is]),ans:v[0]};
+}
+function startSprint(){
+  SP={end:Date.now()+60000,score:0,combo:0,max:0,right:0,n:0,lock:false,q:sprintQ(),timer:null};
+  go('sprint');SP.timer=setInterval(tick,100);
+}
+const mult=()=>1+Math.min(3,Math.floor(SP.combo/5));
+function viewSprint(){
+  app.innerHTML=`<header class="ltop"><button class="x" data-act="quitsp" aria-label="Sair">×</button><div class="tbar"><i id="tb"></i></div></header>`+scr(`<div class="hud"><span class="score" id="sc">0</span><span class="combo" id="cb">x1</span></div><div id="spq"></div>`);
+  paintSprint();
+}
+function paintSprint(){
+  const q=SP.q;
+  $('#spq').innerHTML=`<div class="kind">Cada erro tira 2 segundos</div><div class="big ${q.long?'long':''}">${esc(q.big)}</div><p class="qsub">${esc(q.sub)}</p>
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="sp" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+  $('#sc').textContent=SP.score;const c=$('#cb');c.textContent='x'+mult();c.className='combo'+(SP.combo>=3?' on':'');
+}
+function tick(){
+  if(!SP||view!=='sprint')return;
+  const left=Math.max(0,SP.end-Date.now());const b=$('#tb');if(b)b.style.width=(left/600)+'%';
+  if(left<=0)endSprint();
+}
+function sprintTap(i){
+  if(SP.lock)return;SP.lock=true;SP.n++;
+  const me=SP,btns=[...document.querySelectorAll('#spq .opt')],q=SP.q,ok=q.opts[i]===q.ans;
+  if(ok){SP.right++;SP.combo++;SP.max=Math.max(SP.max,SP.combo);SP.score+=10*mult();btns[i].classList.add('flash-ok');}
+  else{SP.combo=0;SP.end-=2000;btns[i].classList.add('flash-no');btns[q.opts.indexOf(q.ans)].classList.add('flash-ok');}
+  $('#sc').textContent=SP.score;
+  setTimeout(()=>{if(SP!==me||!SP.timer||view!=='sprint')return;SP.q=sprintQ();SP.lock=false;paintSprint();},ok?220:800);
+}
+function endSprint(){
+  clearInterval(SP.timer);SP.timer=null;
+  const record=SP.score>S.bestSprint,xp=Math.floor(SP.score/10);
+  if(record)S.bestSprint=SP.score;S.maxCombo=Math.max(S.maxCombo,SP.max);if(SP.right){S.lessons++;addXP(xp);}save();const nb=checkBadges();
+  R={title:record&&SP.score>0?'Novo recorde!':'Tempo esgotado',stars:null,xp,big:`${SP.score} pontos`,facts:[['Acertos',`${SP.right}/${SP.n}`],['Maior combo',`x${SP.max}`],['Recorde',S.bestSprint]],nb,again:startSprint};
+  go('result');
+}
+
+/* ============ flashcards de vocabulário ============ */
+function startCards(){
+  const ids=VOCAB.map((x,i)=>i);
+  const sorted=shuffle(ids).sort((a,b)=>(S.box['v'+a]||0)-(S.box['v'+b]||0));
+  CD={list:sorted.slice(0,10),i:0,flip:false,right:0};go('cards');
+}
+function viewCards(){
+  const it=VOCAB[CD.list[CD.i]];
+  app.innerHTML=`<header class="ltop"><button class="x" data-act="home" aria-label="Sair">×</button><div class="bar"><i style="width:${CD.i/CD.list.length*100}%"></i></div><div class="combo">${CD.i+1}/${CD.list.length}</div></header>`
+  +scr(`<button class="fcard" data-act="flip" aria-label="Virar cartão"><span class="en">${esc(it[0])}</span>${CD.flip?`<span class="pt">${esc(it[1])}</span>${VEX[it[0]]?`<span class="exs">${esc(VEX[it[0]])}</span>`:''}`:'<span class="hint">Toque para ver a tradução</span>'}</button>`)
+  +dock(`<div class="row"><span style="flex:none">${spk(CD.flip&&VEX[it[0]]?VEX[it[0]]:it[0])}</span>${CD.flip?'<button class="btn ghost" data-act="cr" data-v="0">Errei</button><button class="btn" data-act="cr" data-v="1">Acertei</button>':'<button class="btn" data-act="flip">Mostrar tradução</button>'}</div>`);
+}
+function cardRate(ok){
+  const k='v'+CD.list[CD.i];S.box[k]=ok?Math.min(4,(S.box[k]||0)+1):0;if(ok)CD.right++;S.cards++;
+  CD.i++;CD.flip=false;
+  if(CD.i>=CD.list.length){
+    const xp=CD.right*3+5;addXP(xp);S.lessons++;const nb=checkBadges();save();
+    R={title:'Cartões revisados',stars:null,xp,facts:[['Acertos',`${CD.right}/${CD.list.length}`],['Dominadas',VOCAB.filter((x,i)=>(S.box['v'+i]||0)>=3).length+'/'+VOCAB.length]],nb,again:startCards};
+    return go('result');
+  }
+  save();render();
+}
+
+/* ============ resultado ============ */
+function viewResult(){
+  app.innerHTML=scr(`<h1>${esc(R.title)}</h1>
+  ${R.stars?`<div class="stars-big" aria-label="${R.stars} de 3 estrelas">${'★'.repeat(R.stars)}<b>${'★'.repeat(3-R.stars)}</b></div>`:''}
+  ${R.big?`<div class="big">${esc(R.big)}</div>`:''}<div class="xp">+${R.xp} pontos</div>
+  <div class="facts">${R.facts.map(f=>`<div class="fact"><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('')}</div>
+  ${R.nb&&R.nb.length?`<div class="newb"><b>Novas conquistas</b>${R.nb.map(b=>`<div class="badge on"><b>${b.n}</b>${b.d}</div>`).join('')}</div>`:''}${R.errs&&R.errs.length?`<div class="newb"><b>O que revisar</b>${R.errs.map(e=>`<div class="err"><s>${esc(e.a)}</s>${e.b?`<br><b>${esc(e.b)}</b>${spkAI(e.b)}`:''}<small>${esc(e.c)}</small></div>`).join('')}</div>`:''}`,'res')
+  +dock(`<div class="stack"><button class="btn" data-act="home">Continuar</button>${CLOUD.st==='no'?'<button class="btn ghost" data-act="backup">Guardar meu progresso</button>':''}${R.again?'<button class="btn ghost" data-act="again">Fazer de novo</button>':''}</div>`);
+}
+
+/* ============ tutor IA ============ */
+const EXAMPLES=['Yesterday I eated lunch at noon.','She always is late.','Eu vou enviar o relatório amanhã.','Qual a diferença entre will e shall?'];
+function viewTutor(){
+  app.innerHTML=nav('Perguntar ao professor')+scr(`<p style="margin:0 4px 10px">Pergunte qualquer dúvida de inglês, ou escreva uma frase para corrigir ou traduzir.</p>
+  <textarea id="tin" class="tin" placeholder="Yesterday I eated lunch at noon." aria-label="Sua frase">${esc(TUT.text)}</textarea><div id="tout"></div>
+  ${TUT.out?'':`<div class="sec"><h2>Exemplos para testar</h2></div><div class="chips">${EXAMPLES.map((e,i)=>`<button class="chip" style="min-height:44px" data-act="ex" data-i="${i}">${esc(e)}</button>`).join('')}</div>`}`)
+  +dock(`<button class="btn" id="tgo" data-act="tgo" ${TUT.busy?'disabled':''}>${TUT.busy?'Escrevendo a resposta':'Perguntar'}</button>`);
+  paintTutorOut();
+}
+function paintTutorOut(){
+  const box=$('#tout');if(!box||!TUT.out)return;const o=TUT.out;box.innerHTML='';
+  const d=document.createElement('div');d.className='tout';
+  if(o.error){d.textContent=o.error;box.appendChild(d);return;}
+  d.innerHTML=`<span class="kind"></span><div class="en"><span></span><span class="spkwrap"></span></div><p class="ex1"></p><p class="ex2" style="color:var(--muted)"></p>`;
+  d.querySelector('.kind').textContent=o.modo==='duvida'?'Exemplo':o.modo==='traducao'?'Em inglês':'Frase corrigida';
+  d.querySelector('.en span').textContent=o.ingles||'';
+  d.querySelector('.spkwrap').innerHTML=o.ingles?spkAI(o.ingles):'';
+  d.querySelector('.ex1').textContent=o.explicacao||'';
+  d.querySelector('.ex2').textContent=o.dica?'Dica: '+o.dica:'';
+  box.appendChild(d);
+}
+async function tutorGo(){
+  const t=$('#tin').value.trim();if(!t||TUT.busy||!sample)return;
+  TUT.text=t;TUT.busy=true;TUT.out=null;render();
+  const prompt=`Você é um professor de inglês paciente e simples. O aluno é brasileiro, iniciante, e estuda: advérbios de frequência, passado simples com verbos irregulares, was/were, futuro com will/shall e inglês para reuniões de negócios.
+Se o texto do aluno estiver em inglês, corrija. Se estiver em português, traduza para um inglês simples e natural de trabalho. Se for uma pergunta ou dúvida SOBRE inglês, use o modo duvida: responda a dúvida e ponha em ingles uma frase de exemplo.
+Responda SOMENTE com JSON neste formato: {"modo":"correcao", "traducao" ou "duvida","ingles":"a frase final em inglês","explicacao":"em português do Brasil simples, no máximo 3 frases curtas, dizendo o que mudou e por quê (se já estava certa, diga isso e elogie)","dica":"uma dica curta em português para lembrar"}
+Texto do aluno: """${t}"""`;
+  try{TUT.out=await sample.json(prompt,{modelTier:'default',cache:false});}
+  catch(e){TUT.out={error:'A resposta não chegou. Tente de novo em instantes.'};}
+  TUT.busy=false;if(view==='tutor')render();
+}
+async function aiHelp(){
+  if(!sample||L.ai==='…')return;const q=L.cur,raw=q.raw;
+  L.ai='…';const box=$('#aihelp');if(box){box.hidden=false;box.textContent='Escrevendo a explicação';}
+  const prompt=`Você é um professor de inglês simples e gentil. Aluno brasileiro, iniciante absoluto. Ele errou este exercício.
+${raw.text?'Texto lido: '+raw.text.body.join(' ')+'\n':''}Exercício: ${raw.q||raw.pt}${raw.sub?' ('+raw.sub+')':''}
+Resposta do aluno: ${L.chosen}
+Resposta certa: ${q.t==='mc'?String(q.o.find(o=>o.c).x).split(' | ')[0]:q.t==='order'?raw.a:raw.a[0]}
+Explique em português do Brasil, em no máximo 3 frases curtas e sem termos técnicos difíceis, por que a resposta dele não está certa e como lembrar da certa.`;
+  try{const r=await sample(prompt,{modelTier:'default',cache:false});L.ai=r.text;}catch(e){L.ai='Não consegui explicar agora. Tente de novo.';}
+  const b2=$('#aihelp');if(b2){b2.hidden=false;b2.textContent=L.ai;}
+}
+
+/* ============ dicionário ============ */
+// categoria: inglês=português; ...
+const DIC_TXT=`Dia a dia: water=água; food=comida; coffee=café; tea=chá; bread=pão; rice=arroz; beans=feijão; meat=carne; chicken=frango; fish=peixe; fruit=fruta; vegetables=legumes / verduras; milk=leite; juice=suco; beer=cerveja; breakfast=café da manhã; lunch=almoço; dinner=jantar; money=dinheiro; key=chave; phone=telefone / celular; bag=bolsa / sacola; clothes=roupas; shirt=camisa; shoes=sapatos; book=livro; car=carro; bus=ônibus; train=trem; bike=bicicleta; plane=avião; weather=tempo (clima); rain=chuva; sun=sol; news=notícia / notícias; password=senha; help=ajuda / ajudar; problem=problema; idea=ideia; question=pergunta; answer=resposta / responder; name=nome; address=endereço; thing=coisa
+Pessoas e família: family=família; mother=mãe; father=pai; parents=pais (pai e mãe); brother=irmão; sister=irmã; son=filho; daughter=filha; child=criança; children=crianças; husband=marido; wife=esposa; boyfriend=namorado; girlfriend=namorada; friend=amigo / amiga; man=homem; woman=mulher; people=pessoas; neighbor=vizinho; uncle=tio; aunt=tia; cousin=primo / prima; grandfather=avô; grandmother=avó; baby=bebê; teacher=professor / professora; student=aluno / estudante; doctor=médico / médica
+Lugares: house=casa; home=lar / em casa; room=quarto / sala; kitchen=cozinha; bathroom=banheiro; street=rua; city=cidade; country=país / interior; school=escola; hospital=hospital; airport=aeroporto; hotel=hotel; restaurant=restaurante; supermarket=supermercado; store=loja; bank=banco; pharmacy=farmácia; park=parque; beach=praia; gym=academia; church=igreja; station=estação; world=mundo; place=lugar
+Tempo e datas: today=hoje; yesterday=ontem; tomorrow=amanhã; now=agora; later=mais tarde; soon=em breve; before=antes; after=depois; day=dia; week=semana; month=mês; year=ano; hour=hora; minute=minuto; morning=manhã; afternoon=tarde; evening=fim de tarde / noite; night=noite; noon=meio-dia; midnight=meia-noite; weekend=fim de semana; last week=semana passada; next month=mês que vem; Monday=segunda-feira; Tuesday=terça-feira; Wednesday=quarta-feira; Thursday=quinta-feira; Friday=sexta-feira; Saturday=sábado; Sunday=domingo; January=janeiro; February=fevereiro; March=março; April=abril; May=maio; June=junho; July=julho; August=agosto; September=setembro; October=outubro; November=novembro; December=dezembro
+Verbos comuns: be=ser / estar; go=ir (passado: went); want=querer; need=precisar; like=gostar; love=amar; work=trabalhar / trabalho; study=estudar; learn=aprender; speak=falar (passado: spoke); talk=conversar; listen=escutar; read=ler (passado: read); write=escrever (passado: wrote); ask=perguntar / pedir; tell=contar / dizer (passado: told); know=saber / conhecer (passado: knew); think=pensar / achar (passado: thought); understand=entender (passado: understood); remember=lembrar; help=ajudar; open=abrir; close=fechar; start=começar; finish=terminar; stop=parar; wait=esperar; walk=andar; travel=viajar; arrive=chegar; buy=comprar (passado: bought); sell=vender (passado: sold); send=enviar (passado: sent); receive=receber; call=ligar / chamar; use=usar; try=tentar; change=mudar; live=morar / viver; play=jogar / brincar / tocar; watch=assistir; look=olhar; find=encontrar / achar (passado: found); lose=perder (passado: lost); win=ganhar / vencer (passado: won); sleep=dormir (passado: slept); wake up=acordar (passado: woke up); cook=cozinhar; clean=limpar / limpo; build=construir (passado: built); teach=ensinar (passado: taught); spend=gastar / passar tempo (passado: spent); invite=convidar; decide=decidir; agree=concordar; choose=escolher (passado: chose)
+Descrever: good=bom; bad=ruim; big=grande; small=pequeno; new=novo; old=velho / antigo; young=jovem; happy=feliz; sad=triste; tired=cansado; hungry=com fome; thirsty=com sede; easy=fácil; difficult=difícil; fast=rápido; slow=lento; hot=quente; cold=frio; expensive=caro; cheap=barato; beautiful=bonito; ugly=feio; important=importante; interesting=interessante; boring=chato / entediante; right=certo / direita; wrong=errado; full=cheio; empty=vazio; ready=pronto; sick=doente; strong=forte; weak=fraco; nice=legal / simpático; angry=bravo; worried=preocupado; proud=orgulhoso; free=livre / grátis; safe=seguro; far=longe; near=perto
+Palavras de ligação: and=e; but=mas; or=ou; because=porque; so=então / por isso; if=se; with=com; without=sem; for=para / por; to=para / a; from=de (origem); of=de (posse); in=em / dentro; on=em / sobre; at=em (lugar ou hora); about=sobre / cerca de; between=entre; under=embaixo de; also=também; too=também / demais; very=muito (intensidade); much=muito (quantidade); many=muitos; more=mais; less=menos; only=só / apenas; here=aqui; there=lá / ali; maybe=talvez; still=ainda; already=já; again=de novo; together=juntos
+Perguntas: what=o que / qual; who=quem; where=onde; when=quando; why=por que; how=como; which=qual (entre opções); how much=quanto; how many=quantos; how long=quanto tempo; how old=quantos anos; how often=com que frequência; whose=de quem
+Frequência: always=sempre; usually=normalmente; often=frequentemente; sometimes=às vezes; occasionally=de vez em quando; seldom=raramente; rarely=raramente; never=nunca; once a day=uma vez por dia; twice a week=duas vezes por semana; every day=todo dia; daily=diariamente; monthly=mensalmente; on Saturdays=aos sábados; at weekends=nos fins de semana; once in a blue moon=muito raramente (de vez em nunca)
+Números: one=um; two=dois; three=três; four=quatro; five=cinco; six=seis; seven=sete; eight=oito; nine=nove; ten=dez; eleven=onze; twelve=doze; thirteen=treze; fifteen=quinze; twenty=vinte; thirty=trinta; forty=quarenta; fifty=cinquenta; hundred=cem; thousand=mil; million=milhão; first=primeiro; second=segundo; third=terceiro
+Educação e cortesia: hello=olá; good morning=bom dia; good afternoon=boa tarde; good evening=boa noite (ao chegar); good night=boa noite (ao se despedir); goodbye=tchau / adeus; please=por favor; thank you=obrigado; you’re welcome=de nada; sorry=desculpe; excuse me=com licença; yes=sim; no=não; of course=claro; no problem=sem problema; take care=se cuida; congratulations=parabéns; good luck=boa sorte`;
+const DIC=(()=>{
+  const out=[],seen=new Set(),add=(en,pt,cat,ex,forms)=>{const k=cat+'|'+en.toLowerCase();if(seen.has(k))return;seen.add(k);out.push({en,pt,cat,ex,forms});};
+  VERBS.forEach(v=>add(v[0],v[3],'Verbos irregulares',v[4].replace('___',v[1]),v));
+  VOCAB.forEach(v=>add(v[0],v[1],v[2]==='p'?'Frases prontas':'Trabalho',VEX[v[0]]));
+  DIC_TXT.split('\n').forEach(l=>{const i=l.indexOf(': '),cat=l.slice(0,i);l.slice(i+2).split('; ').forEach(x=>{const j=x.indexOf('=');add(x.slice(0,j),x.slice(j+1),cat);});});
+  const flat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘'`´.,!?]/g,'').trim();
+  out.forEach(d=>{d.keys=[d.en,...(d.forms?[d.forms[1],d.forms[2]]:[]),...d.pt.replace(/[()]/g,'/').split(/[/:]/)].map(flat).filter(Boolean);});
+  out.flat=flat;out.cats=['Verbos irregulares','Trabalho','Frases prontas',...DIC_TXT.split('\n').map(l=>l.slice(0,l.indexOf(': ')))];return out;
+})();
+const DQ={q:'',cat:''};
+function dicFind(){
+  const q=DIC.flat(DQ.q).replace(/^to (?=\w)/,'');
+  const base=DIC.filter(d=>!DQ.cat||d.cat===DQ.cat);
+  if(!q)return[...base].sort((a,b)=>a.en.localeCompare(b.en,'en',{sensitivity:'base'}));
+  const pts=d=>{let s=0;for(const k of d.keys){if(k===q)return 4;if(k.startsWith(q))s=Math.max(s,3);else if(k.includes(' '+q))s=Math.max(s,2);else if(q.length>2&&k.includes(q))s=Math.max(s,1);}return s;};
+  return base.map(d=>({d,s:pts(d)})).filter(x=>x.s).sort((a,b)=>b.s-a.s||a.d.en.length-b.d.en.length).map(x=>x.d);
+}
+function paintDic(){
+  const r=dicFind(),box=$('#dres');if(!box)return;const q=DQ.q.trim();
+  $('#dnum').textContent=r.length?`${r.length} ${r.length===1?'resultado':q||DQ.cat?'resultados':'palavras e frases'}`:'';
+  box.innerHTML=r.length?r.map(d=>`<div class="dw"><div><b>${esc(d.en)}</b> <span>${esc(d.pt)}</span>${d.forms?`<small>Passado: <i>${esc(d.forms[1])}</i> · Particípio: <i>${esc(d.forms[2])}</i></small>`:''}${d.ex?`<small>${esc(d.ex)}</small>`:''}</div>${spk(d.forms?d.forms.slice(0,3).join(', '):d.en)}</div>`).join('')
+  :`<div class="dnone"><b>Não achei “${esc(q)}”${DQ.cat?' em '+esc(DQ.cat):''}</b><p>${DQ.cat?'Tente em todas as categorias.':'Confira como escreveu ou tente uma palavra só.'}</p>${DQ.cat?'<button class="btn ghost" data-act="dcat" data-v="">Buscar em tudo</button>':sample?'<button class="btn ghost" data-act="dask">Perguntar ao professor</button>':''}</div>`;
+}
+function viewRef(){
+  app.innerHTML=nav('Dicionário')+`<div class="dbar"><input id="dq" class="typein" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Procure em português ou inglês" aria-label="Procurar palavra" value="${esc(DQ.q)}"><div class="dcats" role="group" aria-label="Categorias">${['',...DIC.cats].map(c=>`<button class="chip" data-act="dcat" data-v="${esc(c)}" aria-pressed="${DQ.cat===c}">${esc(c||'Tudo')}</button>`).join('')}</div></div>`
+  +scr('<p class="hint" id="dnum" role="status" style="margin:0 4px 8px"></p><div class="box dlist" id="dres"></div>');
+  paintDic();
+}
+
+
+/* ============ eventos ============ */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el||el.disabled||(view==='result'&&Date.now()<calm))return;
+  const a=el.dataset.act;
+  switch(a){
+    case'home':go('home');break;
+    case'mod':TIP=el.dataset.id;go('tip');break;
+    case'start':{const m=MODS.find(x=>x.id===el.dataset.id);const run=()=>startLesson({title:m.name,modId:m.id,qs:m.gen(),again:run});run();break;}
+    case'again':R&&R.again&&R.again();break;
+    case'quit':askQuit();break;
+    case'backup':openBackup();break;
+    case'bkcopy':copyCode();break;
+    case'bkload':loadCode();break;
+    case'stay':$('.sheet').remove();break;
+    case'tab':tab=el.dataset.id;go('home');break;
+    case'opt':if(L.phase==='ask'){L.sel=+el.dataset.i;render();}break;
+    case'tok':if(L.phase==='ask'){L.placed.push(+el.dataset.id);render();}break;
+    case'untok':if(L.phase==='ask'){L.placed=L.placed.filter(x=>x!==+el.dataset.id);render();}break;
+    case'chk':if(canCheck())check();break;
+    case'nxt':next();break;
+    case'spk':speak(el.dataset.say,{rate:+el.dataset.rate||0,ai:el.dataset.ai});break;
+    case'help':aiHelp();break;
+    case'sprint':startSprint();break;
+    case'quitsp':go('home');break;
+    case'sp':sprintTap(+el.dataset.i);break;
+    case'cards':startCards();break;
+    case'flip':CD.flip=!CD.flip;render();break;
+    case'cr':cardRate(el.dataset.v==='1');break;
+    case'review':{const run=()=>startLesson({title:'Revisão',mode:'review',qs:pick(S.wrong,8),again:S.wrong.length?run:null});run();break;}
+    case'tutor':go('tutor');break;
+    case'tgo':tutorGo();break;
+    case'ex':{const t=$('#tin');t.value=EXAMPLES[+el.dataset.i];TUT.text=t.value;t.focus();break;}
+    case'ref':DQ.q='';DQ.cat='';go('ref');break;
+    case'dcat':{const c=$('.dcats'),x=c.scrollLeft;DQ.cat=el.dataset.v;render();$('.dcats').scrollLeft=x;$('.scroll').scrollTop=0;break;}
+    case'dask':TUT.text='O que significa ou como se diz "'+DQ.q.trim()+'" em inglês?';TUT.out=null;go('tutor');break;
+    case'mix':{const run=()=>startLesson({title:'Treino misto',mode:'mix',qs:mixGen(),again:run});run();break;}
+    case'talks':go('talks');break;
+    case'talk':TK=newTalk(el.dataset.id);go('talk');break;
+    case'model':TK.open[el.dataset.i]=1;render();break;
+    case'chat':startChat();break;
+    case'hint':TK.showHint=true;render();break;
+    case'trad':TK.log[+el.dataset.i].show=1;render();break;
+    case'endtalk':endTalk();break;
+    case'help2':S.help=el.dataset.v==='1';save();render();break;
+    case'say':sayGo();break;
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='ans'&&view==='lesson'){L.typed=e.target.value;const b=$('#chk');if(b)b.disabled=!canCheck();}
+  if(e.target.id==='say')TK.draft=e.target.value;
+  if(e.target.id==='dq'){DQ.q=e.target.value;paintDic();$('.scroll').scrollTop=0;}
+  if(e.target.id==='tin')TUT.text=e.target.value;
+});
+document.addEventListener('keydown',e=>{
+  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)&&!$('.sheet')){
+    const k=e.key.toLowerCase(),i=k.length===1?Math.max('abcd'.indexOf(k),'1234'.indexOf(k)):-1;
+    if(i>=0&&(view==='sprint'||(view==='lesson'&&L.phase==='ask'&&L.cur.t==='mc'))){const o=document.querySelectorAll('.opt')[i];if(o){e.preventDefault();o.click();}return;}
+  }
+  if($('.sheet'))return;
+  if(e.key!=='Enter'||e.target.tagName==='TEXTAREA'||(e.target.closest('button')&&!e.target.matches('.opt,.tok')))return;
+  if(e.target.id==='dq')e.target.blur();
+  if(view==='lesson'){if(L.phase==='fb'){if(e.target.id!=='nxt'){e.preventDefault();next();}}else if(canCheck()){e.preventDefault();check();}}
+});
+{const h=location.hash.slice(1);if(TABS[h])tab=h;}
+render();setHash(true);
+CLOUD.open();
+document.addEventListener('visibilitychange',()=>{if(CLOUD.ref&&!CLOUD.busy)CLOUD.sync();});
+if(!IN_CLAUDE)try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});}catch(e){}
+})();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
