@@ -445,7 +445,7 @@ const CLOUD={st:IN_CLAUDE?'wait':'none',ref:null,base:S.xp,t:0,busy:false,again:
     clearTimeout(slow);
   }};
 /* login do site: e-mail e senha, guardado no Firebase do dono do app (vazio = sem login) */
-const FB={key:'',project:''};
+const FB={key:'AIzaSyCKUZVYqSX5PUZ-h9GcuVIimIEBK9R8ddI',project:'destrava-bfe9a'};
 const AKEY=KEY+'-conta';
 const AUTH={u:null,tok:'',exp:0,has:!IN_CLAUDE&&!!(FB.key&&FB.project),
   put(){try{this.u?localStorage.setItem(AKEY,JSON.stringify(this.u)):localStorage.removeItem(AKEY);}catch(e){}},
